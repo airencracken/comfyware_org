@@ -49,7 +49,7 @@ class InitialAppTests(unittest.TestCase):
                     ("Find feeds by interest or by one of your own tags", "Choose from set topics"),
                     ("local news by country or territory", "nearby news"),
                     ("preview recent headlines", "preview every full article"),
-                    ("The For You shelf", "The reading list"),
+                    ("The Interest matches shelf", "The reading list"),
                 ))
             for before, after in mutations:
                 with self.subTest(app=app, mutation=after):

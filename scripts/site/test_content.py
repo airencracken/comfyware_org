@@ -251,7 +251,7 @@ def initial_app_errors(doc, route):
             "pictures supplied by feeds", "A live indicator shows progress",
             "by topic and language", "preview recent headlines",
             "Find feeds by interest or by one of your own tags", "enable interest search",
-            "local news by country or territory", "The For You shelf",
+            "local news by country or territory", "The Interest matches shelf",
         ),
     }
     if app not in required:
