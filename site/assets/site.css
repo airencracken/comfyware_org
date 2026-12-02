@@ -130,6 +130,7 @@ details > p { padding: 0 24px 20px; color: var(--muted); }
 .screenshot img { width: 100%; border: 1px solid var(--image-line); border-radius: 4px; }
 .screenshot figcaption { color: var(--muted); margin-top: 14px; font-size: .83rem; }
 .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 65px; }
+.project-summaries { margin-bottom: 30px; }
 .features h3 { margin-bottom: 8px; }
 .features p { color: var(--muted); }
 .getting-started { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }

@@ -21,7 +21,7 @@ ROUTES = {"/": "index.html", "/imvault/": "imvault/index.html",
           "/folkweave/": "folkweave/index.html", "/tidings/": "tidings/index.html",
           "/overlook/": "overlook/index.html", "/comfysso/": "comfysso/index.html",
           **{f"/{app}/docs/": f"{app}/docs/index.html" for app in ("imvault", "witmoot", "songstead", "folkweave", "tidings")}}
-NAV = [("/imvault/", "Imvault"), ("/witmoot/", "Witmoot"), ("/songstead/", "Songstead"), ("/folkweave/", "Folkweave"), ("/tidings/", "Tidings"), ("/principles/", "Principles"), ("/#sponsor", "Sponsor")]
+NAV = [("/imvault/", "Imvault"), ("/witmoot/", "Witmoot"), ("/songstead/", "Songstead"), ("/folkweave/", "Folkweave"), ("/tidings/", "Tidings"), ("/overlook/", "Overlook"), ("/comfysso/", "ComfySSO"), ("/principles/", "Principles"), ("/#sponsor", "Sponsor")]
 # Bytes a visitor or social preview crawler downloads for one image.
 IMAGE_BUDGET = 200_000
 PROJECT_MASCOTS = {

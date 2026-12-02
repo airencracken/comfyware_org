@@ -23,7 +23,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <a class="brand" href="/" aria-label="Comfyware home"><img src="/assets/mark.svg" width="35" height="35" alt=""><span class="wordmark">comfyware</span></a>
-    <nav class="site-nav" aria-label="Main navigation"><a href="/imvault/">Imvault</a><a href="/witmoot/">Witmoot</a><a href="/songstead/">Songstead</a><a href="/folkweave/">Folkweave</a><a href="/tidings/">Tidings</a><a href="/principles/">Principles</a><a href="/#sponsor">Sponsor</a></nav>
+    <nav class="site-nav" aria-label="Main navigation"><a href="/imvault/">Imvault</a><a href="/witmoot/">Witmoot</a><a href="/songstead/">Songstead</a><a href="/folkweave/">Folkweave</a><a href="/tidings/">Tidings</a><a href="/overlook/">Overlook</a><a href="/comfysso/">ComfySSO</a><a href="/principles/">Principles</a><a href="/#sponsor">Sponsor</a></nav>
     <label class="theme-picker" hidden><span class="visually-hidden">Color theme</span><select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
   </header>
   <main id="main" class="wrap" tabindex="-1">
@@ -37,7 +37,11 @@
       <img class="mascot" src="/assets/comfy-robot.webp" width="680" height="680" alt="Comfyware's little robot, tucked into an armchair in a green sweater, holding a warm cup of coffee" fetchpriority="high" decoding="async">
     </section>
     <section id="software" class="section" aria-labelledby="software-heading">
-      <div class="section-heading"><div><p class="eyebrow">The software</p><h2 id="software-heading">Photos, conversations, music, and more.</h2></div><p>Five small apps, ready to host.<br>Each works on its own.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">The software</p><h2 id="software-heading">Photos, conversations, music, and more.</h2></div><p>Self-host the apps you want. Shared sign-in is optional.</p></div>
+      <div class="features project-summaries">
+        <div><h3><a href="/overlook/">Overlook</a></h3><p>A self-hosted start page for the things you check throughout the day.</p><p class="release-version">Current release <a data-release="overlook" href="https://github.com/airencracken/overlook/releases/tag/v0.1.0">Overlook 0.1.0</a></p></div>
+        <div><h3><a href="/comfysso/">ComfySSO</a></h3><p>One optional sign-in for your Comfyware apps.</p><p class="release-version">Current release <a data-release="comfysso" href="https://github.com/airencracken/comfysso/releases/tag/v0.1.0">ComfySSO 0.1.0</a></p></div>
+      </div>
       <div class="project-grid">
         <article class="project" aria-labelledby="imvault-title">
           <div class="project-copy"><img class="project-mascot" data-mascot="imvault" src="/assets/imvault-keeper.webp" width="256" height="256" alt="Imvault’s smiling blue photo vault" loading="lazy" decoding="async">
@@ -109,10 +113,8 @@
     <section class="section workshop" aria-labelledby="workshop-heading">
       <div><p class="eyebrow">Around the workshop</p><h2 id="workshop-heading">A few useful tools, too.</h2></div>
       <div class="workshop-links">
-        <div><h3><a href="/comfylib/">Comfylib</a></h3><p>The Go library the five apps share for setup, accounts, security, and backups.</p><p class="release-version">Used by the current apps: <a data-release="comfylib" href="https://github.com/airencracken/comfylib/releases/tag/v0.10.0">Comfylib 0.10.0</a></p><p><a href="/comfylib/">Explore the library</a> · <a href="https://github.com/airencracken/comfylib">Source and documentation</a></p></div>
-        <div><h3><a href="https://github.com/airencracken/comfyware#add-the-overlay">The Comfyware Gentoo overlay <span aria-hidden="true">↗</span></a></h3><p>Install all five apps with Portage, services included.</p></div>
-        <div><h3><a href="/overlook/">Overlook</a></h3><p>A self-hosted start page for the things you check throughout the day.</p><p class="release-version">Current release <a data-release="overlook" href="https://github.com/airencracken/overlook/releases/tag/v0.1.0">Overlook 0.1.0</a></p></div>
-        <div><h3><a href="/comfysso/">ComfySSO</a></h3><p>One optional sign-in for your Comfyware apps.</p><p class="release-version">Current release <a data-release="comfysso" href="https://github.com/airencracken/comfysso/releases/tag/v0.1.0">ComfySSO 0.1.0</a></p></div>
+        <div><h3><a href="/comfylib/">Comfylib</a></h3><p>The shared Go library for setup, accounts, security, and backups.</p><p class="release-version">Used by the current apps: <a data-release="comfylib" href="https://github.com/airencracken/comfylib/releases/tag/v0.10.0">Comfylib 0.10.0</a></p><p><a href="/comfylib/">Explore the library</a> · <a href="https://github.com/airencracken/comfylib">Source and documentation</a></p></div>
+        <div><h3><a href="https://github.com/airencracken/comfyware#add-the-overlay">The Comfyware Gentoo overlay <span aria-hidden="true">↗</span></a></h3><p>Install Comfyware with Portage, services included.</p></div>
         <p class="workshop-note">Also on the workbench: <a href="https://github.com/airencracken/arise">Arise</a>, experimental Gentoo package tooling in Go. <a href="https://github.com/airencracken/arise/releases/latest">Latest Arise release</a></p>
       </div>
     </section>

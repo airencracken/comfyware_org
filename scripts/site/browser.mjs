@@ -236,8 +236,11 @@ server.serve_forever()
   check(await page.getByRole('link', { name: `Comfylib ${releases.comfylib}`, exact: true }).getAttribute('href') === `https://github.com/airencracken/comfylib/releases/tag/v${releases.comfylib}`, 'Comfylib version links to the published release');
   await page.goto(base + '/');
   for (const [name, app] of [['Overlook', 'overlook'], ['ComfySSO', 'comfysso']]) {
-    await page.getByRole('link', { name, exact: true }).click();
+    check(await page.locator('#software').getByRole('link', { name, exact: true }).isVisible(), name + ' is in the software catalog');
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name, exact: true }).click();
     await page.waitForURL('**/' + app + '/');
+    check(await page.getByRole('link', { name, exact: true }).getAttribute('aria-current') === 'page',
+      name + ' is marked as the current page');
     check(await page.getByRole('heading', { name, exact: true }).isVisible(), name + ' is discoverable from home');
     check(await page.getByRole('link', { name: 'Download for Linux' }).getAttribute('href') ===
       'https://github.com/airencracken/' + app + '/releases/latest', name + ' links to its downloads');
