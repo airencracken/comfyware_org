@@ -13,7 +13,7 @@ import { checkThemes } from './themes.mjs';
 const root = fileURLToPath(new URL('../../site/', import.meta.url));
 const releases = JSON.parse(await readFile(new URL('./releases.json', import.meta.url), 'utf8'));
 const mascots = { imvault: 'imvault-keeper', witmoot: 'witmoot-knight', songstead: 'songstead-jukebox', folkweave: 'folkweave-loom', tidings: 'tidings-town-crier', overlook: 'overlook-lookout' };
-const routes = ['/', '/imvault/', '/witmoot/', '/songstead/', '/folkweave/', '/tidings/', '/folkweave/docs/', '/tidings/docs/', '/comfylib/', '/overlook/', '/comfysso/', '/principles/', '/imvault/docs/', '/witmoot/docs/', '/songstead/docs/', '/404.html'];
+const routes = ['/', '/imvault/', '/witmoot/', '/songstead/', '/folkweave/', '/tidings/', '/folkweave/docs/', '/tidings/docs/', '/comfylib/', '/overlook/', '/overlook/docs/', '/comfysso/', '/principles/', '/imvault/docs/', '/witmoot/docs/', '/songstead/docs/', '/404.html'];
 const screenshotDir = process.env.SCREENSHOT_DIR;
 let server;
 let browser;
@@ -131,9 +131,14 @@ server.serve_forever()
           check(width <= 760 ? box.y + box.height <= copy.y : box.x >= copy.x + copy.width,
             `${app}: mascot above copy on mobile and beside copy on desktop`);
         }
-        if (['/imvault/', '/witmoot/', '/songstead/', '/folkweave/', '/tidings/'].includes(route)) {
+        if (route === `/${app}/` && app in mascots) {
           const height = await page.evaluate(() => document.documentElement.scrollHeight);
           check(height < (width >= 1100 ? 4300 : 6000), `${route}: product page length at ${width}px (${height}px)`);
+        }
+        if (route === '/overlook/') {
+          const preview = page.locator('figure.screenshot img[data-screenshot="overlook"]');
+          const ratio = await preview.evaluate(image => image.width / image.height);
+          check(await preview.isVisible() && Math.abs(ratio - 1280 / 1000) < 0.02, `Overlook screenshot preserves its aspect ratio at ${width}px`);
         }
         if (route === '/' && width === 1440) {
           const cards = await page.locator('#software .project').evaluateAll(cards => cards.map(card => {
@@ -237,15 +242,15 @@ server.serve_forever()
   check(await page.locator('[data-module="comfylib"]').innerText() === `go get github.com/airencracken/comfylib@v${releases.comfylib}`, 'Comfylib command pins the current library release');
   check(await page.getByRole('link', { name: `Comfylib ${releases.comfylib}`, exact: true }).getAttribute('href') === `https://github.com/airencracken/comfylib/releases/tag/v${releases.comfylib}`, 'Comfylib version links to the published release');
   await page.goto(base + '/');
-  for (const [name, app, section, link] of [
-    ['Overlook', 'overlook', '#software .project', 'Meet Overlook'],
-    ['ComfySSO', 'comfysso', '.workshop-links', 'ComfySSO'],
+  for (const [name, app, section, link, heading] of [
+    ['Overlook', 'overlook', '#software .project', 'Meet Overlook', 'Build your own start page.'],
+    ['ComfySSO', 'comfysso', '.workshop-links', 'ComfySSO', 'ComfySSO'],
   ]) {
     await page.locator(section).getByRole('link', { name: link, exact: true }).click();
     await page.waitForURL('**/' + app + '/');
     check(await page.getByRole('link', { name, exact: true }).getAttribute('aria-current') === 'page',
       name + ' is marked as the current page');
-    check(await page.getByRole('heading', { name, exact: true }).isVisible(), name + ' is discoverable from home');
+    check(await page.getByRole('heading', { name: heading, exact: true }).isVisible(), name + ' is discoverable from home');
     check(await page.getByRole('link', { name: 'Download for Linux' }).getAttribute('href') ===
       'https://github.com/airencracken/' + app + '/releases/latest', name + ' links to its downloads');
     await page.getByRole('link', { name: 'All our software', exact: true }).click();
@@ -255,7 +260,14 @@ server.serve_forever()
   const ariseRelease=page.getByRole('link',{name:"Latest Arise release",exact:true});
   check(await ariseRelease.isVisible(),'Arise release is visible alongside its experimental status');
   check(await ariseRelease.getAttribute('href')==="https://github.com/airencracken/arise/releases/latest",'Arise release links to matching notes');
-  for (const app of ['imvault', 'witmoot', 'songstead', 'folkweave', 'tidings']) {
+  await page.getByRole('link', { name: 'Try it locally', exact: true }).click();
+  check(new URL(page.url()).pathname === '/overlook/docs/' && new URL(page.url()).hash === '#local-preview', 'Overlook local preview is linked from home');
+  await page.getByRole('link', { name: 'Back to Overlook', exact: true }).click();
+  check(new URL(page.url()).pathname === '/overlook/', 'Overlook documentation links back to the product page');
+  check(await page.getByRole('link', { name: 'View the full screenshot', exact: true }).getAttribute('href') === '/assets/overlook-dashboard.webp', 'Overlook preview links to the complete screenshot');
+  await page.getByRole('link', { name: 'Get started with Overlook', exact: true }).click();
+  check(new URL(page.url()).pathname === '/overlook/docs/' && new URL(page.url()).hash === '#install', 'Overlook primary action opens installation instructions');
+  for (const app of Object.keys(mascots)) {
     await page.goto(base+`/${app}/`);
     await page.getByRole('link', { name: 'Documentation', exact: true }).click();
     check(new URL(page.url()).pathname === `/${app}/docs/`, `${app}: documentation navigation without JavaScript`);

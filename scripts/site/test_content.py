@@ -20,7 +20,7 @@ ROUTES = {"/": "index.html", "/imvault/": "imvault/index.html",
           "/songstead/": "songstead/index.html", "/comfylib/": "comfylib/index.html", "/404.html": "404.html",
           "/folkweave/": "folkweave/index.html", "/tidings/": "tidings/index.html",
           "/overlook/": "overlook/index.html", "/comfysso/": "comfysso/index.html",
-          **{f"/{app}/docs/": f"{app}/docs/index.html" for app in ("imvault", "witmoot", "songstead", "folkweave", "tidings")}}
+          **{f"/{app}/docs/": f"{app}/docs/index.html" for app in ("imvault", "witmoot", "songstead", "folkweave", "tidings", "overlook")}}
 NAV = [("/imvault/", "Imvault"), ("/witmoot/", "Witmoot"), ("/songstead/", "Songstead"), ("/folkweave/", "Folkweave"), ("/tidings/", "Tidings"), ("/overlook/", "Overlook"), ("/comfysso/", "ComfySSO"), ("/principles/", "Principles"), ("/#sponsor", "Sponsor")]
 # Bytes a visitor or social preview crawler downloads for one image.
 IMAGE_BUDGET = 200_000
@@ -150,6 +150,7 @@ def discovery_errors(doc, route):
     use_cases = {
         "imvault": ("screenshot and photo sharing", "ShareX"),
         "folkweave": ("private family social network", "private family social network"),
+        "overlook": ("start page", "self-hosted start page"),
     }
     links = {attrs.get("href") for attrs in doc.tags["a"]}
     errors = []
@@ -197,7 +198,7 @@ def editorial_errors(doc, route):
     errors = []
     app = route.strip("/").split("/")[0]
     links = {attrs.get("href") for attrs in doc.tags["a"]}
-    if route == f"/{app}/" and app in ("imvault", "witmoot", "songstead", "folkweave", "tidings"):
+    if route == f"/{app}/" and app in PROJECT_MASCOTS:
         if len(" ".join(doc.main_text).split()) > 650:
             errors.append("Product copy exceeds the 650-word budget; move details into documentation")
         if re.search(r"\b[0-9]+\.[0-9]+\.[0-9]+\b", " ".join(doc.prose)):
@@ -206,12 +207,16 @@ def editorial_errors(doc, route):
             if f"/{app}/docs/#{topic}" not in links:
                 errors.append(f"Product must link to {topic} documentation")
     if route == f"/{app}/docs/":
-        for topic in ("install", "operate", "backups", "upgrades", "help"):
+        topics = ("install", "operate", "backups", "upgrades", "help")
+        guide_paths = ("/blob/master/docs/releases.md", "/blob/master/docs/automatic-backups.md")
+        if app == "overlook":
+            topics += ("local-preview",)
+            guide_paths = ("/blob/master/docs/release-notes.md", "#named-accounts", "#connectors")
+        for topic in topics:
             if topic not in doc.ids or "#" + topic not in links:
                 errors.append(f"Documentation must expose the {topic} topic")
         source = f"https://github.com/airencracken/{app}"
-        for path in ("/blob/master/docs/releases.md", "/blob/master/docs/deployment.md",
-                     "/blob/master/docs/automatic-backups.md", "/releases/latest", "/issues"):
+        for path in (*guide_paths, "/blob/master/docs/deployment.md", "/releases/latest", "/issues"):
             if source + path not in links:
                 errors.append(f"Documentation must link to the maintained guide: {path}")
     return errors
@@ -331,6 +336,8 @@ def validate_site(root):
         errors.extend(f"{route}: {error}" for error in project_mascot_errors(doc, route))
         if route == "/":
             errors.extend(f"{route}: {error}" for error in project_screenshot_errors(doc, ["folkweave", "tidings", "overlook"]))
+        if route == "/overlook/":
+            errors.extend(f"{route}: {error}" for error in project_screenshot_errors(doc, ["overlook"]))
         apps = list(versions) if route == "/" else [route.strip("/")] if route.strip("/") in versions else []
         errors.extend(f"{route}: {error}" for error in release_errors(doc, apps, versions))
         errors.extend(f"{route}: {error}" for error in doc.errors)
@@ -461,7 +468,8 @@ class SiteContractTests(unittest.TestCase):
                 repo = f"https://github.com/airencracken/{app}"
                 for path in ("", "/releases/latest", "/blob/master/docs/deployment.md", "/issues"):
                     self.assertIn(repo + path, links)
-                self.assertIn(f"emerge --ask www-apps/{app}::comfyware", " ".join(page.main_text))
+                install = Document((SITE / ROUTES["/overlook/docs/"]).read_text()) if app == "overlook" else page
+                self.assertIn(f"emerge --ask www-apps/{app}::comfyware", " ".join(install.main_text))
 
     def test_discovery_and_sharex_contract_reject_mutations(self):
         cases = (

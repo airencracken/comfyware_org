@@ -11,6 +11,23 @@ APPS = ('imvault', 'witmoot', 'songstead')
 
 
 class DocumentationTests(unittest.TestCase):
+    def test_overlook_docs_cover_released_installation_and_recovery(self):
+        route = '/overlook/docs/'
+        original = (SITE / 'overlook/docs/index.html').read_text()
+        doc = Document(original)
+        self.assertEqual(editorial_errors(doc, route), [])
+        for text in ('./overlook -addr 127.0.0.1:8086 -data-dir ./preview-data',
+                     'emerge --ask www-apps/overlook::comfyware',
+                     'OVERLOOK_USERS_FILE', '/var/lib/overlook'):
+            self.assertIn(text, doc.main_text)
+        for before, after in (('id="local-preview"', 'id="preview"'),
+                              ('href="#backups"', 'href="#install"'),
+                              ('overlook#named-accounts', 'overlook#settings'),
+                              ('overlook/blob/master/docs/release-notes.md', 'witmoot/blob/master/docs/releases.md')):
+            with self.subTest(before=before):
+                self.assertIn(before, original)
+                self.assertTrue(editorial_errors(Document(original.replace(before, after, 1)), route))
+
     def test_all_five_apps_explain_the_common_setup_interface(self):
         for app in (*APPS, 'folkweave', 'tidings'):
             with self.subTest(app=app):

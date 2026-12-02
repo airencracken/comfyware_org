@@ -50,8 +50,8 @@ def card_errors(text):
                         f'/{app}/docs/', f'https://github.com/airencracken/{app}/blob/master/docs/containers.md']
             if card['links'][:4] != expected:
                 errors.append(app + ': expected Meet, local demo, docs and Docker actions in that order')
-        if app == 'overlook' and card['links'] != ['/overlook/', 'https://github.com/airencracken/overlook/blob/master/docs/deployment.md']:
-            errors.append('Overlook needs its product page and hosting guide actions')
+        if app == 'overlook' and card['links'] != ['/overlook/', '/overlook/docs/#local-preview', '/overlook/docs/']:
+            errors.append('Overlook needs its product page, local preview, and documentation actions')
         if card['preview'] != 'project-preview':
             errors.append(app + ': preview must use the shared frame styling')
     captions = re.findall(r'<figcaption>(.*?)</figcaption>', text)
@@ -83,14 +83,15 @@ def arise_errors(text):
 def template_errors(text, app):
     """Hold every product page to the same sections, in the same order."""
     name = app.capitalize()
+    backup_heading = 'Back up your dashboards.' if app == 'overlook' else 'A copy worth keeping.'
     checks = [
         ('eyebrow', rf'<p class="eyebrow">{name} · [^<]+</p><h1 id="welcome">[^<]+<br>[^<]+</h1>'),
         ('get started button', rf'<a class="button" href="/{app}/docs/#install">Get started with {name} <span aria-hidden="true">&nbsp;→</span></a>'),
         ('screenshot caption', rf'<figcaption>[^<]+ <a href="/assets/[\w-]+\.webp">View the full screenshot</a>\.</figcaption>'),
         ('features', r'<div class="section-heading"><h2 id="features-heading">[^<]+</h2></div><div class="features">'),
-        ('backups', r'<h2 id="backups-heading">A copy worth keeping\.</h2>'),
+        ('backups', rf'<h2 id="backups-heading">{re.escape(backup_heading)}</h2>'),
         ('getting started', r'<section id="getting-started" class="section getting-started" aria-labelledby="start-heading"><div><p class="eyebrow">Make it yours</p>'),
-        ('other project', r'<aside class="other-project"><p>[^<]+</p><a class="text-link" href="/\w+/">Meet \w+ <span aria-hidden="true">→</span></a></aside>'),
+        ('other project', r'<aside class="other-project">\s*<p>[^<]+</p>\s*<a class="text-link" href="/\w+/">Meet \w+ <span aria-hidden="true">→</span></a>\s*</aside>'),
     ]
     errors = []
     position = 0
@@ -128,7 +129,7 @@ class ProjectCardTests(unittest.TestCase):
                     self.assertTrue(card_errors(original.replace(link, replacement, 1)))
 
     def test_product_pages_share_one_template(self):
-        for app in DEMOS:
+        for app in APPS:
             with self.subTest(app=app):
                 self.assertEqual(template_errors((SITE / app / 'index.html').read_text(), app), [])
 

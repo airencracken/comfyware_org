@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overlook documentation · Comfyware</title>
+  <meta name="description" content="Install Overlook, set up separate user dashboards, configure providers, and back up your data.">
+  <link rel="canonical" href="https://comfyware.org/overlook/docs/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Overlook documentation · Comfyware">
+  <meta property="og:description" content="Install Overlook, set up separate user dashboards, configure providers, and back up your data.">
+  <meta property="og:url" content="https://comfyware.org/overlook/docs/">
+  <meta property="og:image" content="https://comfyware.org/assets/overlook-lookout.png">
+  <meta property="og:image:alt" content="Overlook’s smiling fire lookout tower">
+  <meta name="theme-color" content="#f7f5ed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18221e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script src="/assets/theme.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/" aria-label="Comfyware home"><img src="/assets/mark.svg" width="35" height="35" alt=""><span class="wordmark">comfyware</span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="/imvault/">Imvault</a><a href="/witmoot/">Witmoot</a><a href="/songstead/">Songstead</a><a href="/folkweave/">Folkweave</a><a href="/tidings/">Tidings</a><a href="/overlook/" aria-current="page">Overlook</a><a href="/comfysso/">ComfySSO</a><a href="/principles/">Principles</a><a href="/#sponsor">Sponsor</a></nav>
+    <label class="theme-picker" hidden><span class="visually-hidden">Color theme</span><select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+  <main id="main" class="wrap reading-page" tabindex="-1">
+    <a class="back-link" href="/overlook/"><span aria-hidden="true">←</span> Back to Overlook</a>
+    <section class="hero product-hero" aria-labelledby="welcome">
+      <p class="eyebrow">Overlook · Documentation</p><h1 id="welcome">Run your own<br>start page.</h1>
+      <p class="intro">Try Overlook on your computer or set it up for several people.</p>
+      <nav class="docs-nav" aria-label="Documentation topics"><a href="#install">Install</a><a href="#local-preview">Try locally</a><a href="#operate">Configure</a><a href="#backups">Back up</a><a href="#upgrades">Upgrade</a><a href="#help">Get help</a></nav>
+    </section>
+    <section id="install" class="section" aria-labelledby="install-heading">
+      <h2 id="install-heading">Install Overlook.</h2>
+      <ul class="guide-list">
+        <li><a href="https://github.com/airencracken/overlook/releases/latest">Linux downloads and checksums</a><p>Choose the amd64 or arm64 archive. Each includes the binary and service examples for OpenRC and systemd.</p></li>
+        <li><a href="https://github.com/airencracken/comfyware#add-the-overlay">Gentoo overlay</a><p>Install from source with the service files included.</p><pre><code>emerge --ask www-apps/overlook::comfyware</code></pre></li>
+        <li><a href="https://github.com/airencracken/overlook#run-locally">Build from source</a><p>Build the Go binary and run it on your own computer.</p></li>
+      </ul>
+    </section>
+    <section id="local-preview" class="section" aria-labelledby="preview-heading">
+      <h2 id="preview-heading">Try a local dashboard.</h2>
+      <p>Extract the Linux archive and run this command from the directory containing the binary.</p>
+      <pre><code>./overlook -addr 127.0.0.1:8086 -data-dir ./preview-data</code></pre>
+      <p>Open <code>http://127.0.0.1:8086</code> and select <strong>Add widget</strong> to try the gallery. Stop the process with <kbd>Ctrl</kbd>+<kbd>C</kbd>. Your dashboard is saved in <code>preview-data</code>.</p>
+    </section>
+    <section id="operate" class="section" aria-labelledby="operate-heading">
+      <h2 id="operate-heading">Configure accounts and connectors.</h2>
+      <ul class="guide-list">
+        <li><a href="https://github.com/airencracken/overlook/blob/master/docs/deployment.md">Hosting guide</a><p>Set up the service account, named users, and HTTPS. OpenRC settings live in <code>/etc/conf.d/overlook</code>. Systemd reads <code>/etc/overlook/overlook.env</code>.</p></li>
+        <li><a href="https://github.com/airencracken/overlook#named-accounts">Named accounts</a><p>Use <code>overlook user-hash yourname</code> to generate an entry for the private users file. Configure its path with <code>OVERLOOK_USERS_FILE</code>.</p></li>
+        <li><a href="https://github.com/airencracken/overlook#optional-community-sign-in">Optional shared sign-in</a><p>Connect named accounts to ComfySSO or another OpenID Connect provider.</p></li>
+        <li><a href="https://github.com/airencracken/overlook#connectors">Weather, feeds, maps, and directions</a><p>Choose the services each dashboard uses and configure links to your Comfyware apps.</p></li>
+        <li><a href="https://github.com/airencracken/overlook#task-lists">Taskwarrior and todo.txt</a><p>Point Overlook at existing task exports and choose which accounts can see each list.</p></li>
+      </ul>
+    </section>
+    <section id="backups" class="section" aria-labelledby="backups-heading">
+      <h2 id="backups-heading">Back up and recover.</h2>
+      <p>Use the dashboard export and restore controls in Settings to move an individual dashboard as JSON. The export includes its pages, widgets, and preferences.</p>
+      <p>For a server backup, stop Overlook and copy its data directory and private configuration. A packaged service uses <code>/var/lib/overlook</code> by default. Include the users file and any provider or task-source files you configured. Keep a protected copy off the server and test that you can restore it.</p>
+    </section>
+    <section id="upgrades" class="section" aria-labelledby="upgrades-heading">
+      <h2 id="upgrades-heading">Upgrade Overlook.</h2>
+      <p>Read the release notes and back up your data and configuration first. Upgrade through the overlay or replace the binary from a verified Linux archive. Restart the service and check that your dashboards load.</p>
+      <ul class="guide-list"><li><a href="https://github.com/airencracken/overlook/blob/master/docs/release-notes.md">Release notes</a></li></ul>
+    </section>
+    <section id="help" class="section" aria-labelledby="help-heading">
+      <h2 id="help-heading">Get help.</h2>
+      <p>Include your Overlook version, how you installed it, and what you expected to happen. Remove credentials and private dashboard data from anything you share.</p>
+      <p><a href="https://github.com/airencracken/overlook/issues">Search or open an issue</a></p>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><p>Overlook documentation · Comfyware.<br>Made by <a href="https://github.com/airencracken">Marcus</a>.</p><div class="footer-links"><a href="/overlook/">About Overlook</a><a href="/principles/">Principles</a><a href="https://github.com/airencracken/overlook">Source</a><a href="https://github.com/airencracken/overlook/releases/latest">Latest release</a></div></footer>
+</body>
+</html>

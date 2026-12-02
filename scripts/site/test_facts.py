@@ -19,6 +19,7 @@ NAMES = {app: app.capitalize() for app in APPS}
 FORMAT_WORDS = {"docker": "Docker images", "binaries": "Linux binaries",
                 "debian": "Debian packages", "gentoo": "a Gentoo overlay"}
 BACK_TEXT = {"/#software": "All our software", "/#workshop-heading": "All our software", "/#about": "Back to Comfyware",
+             "/overlook/": "Back to Overlook",
              **{f"/{app}/": f"Back to {NAMES[app]}" for app in APPS}}
 
 
@@ -185,7 +186,7 @@ def site_errors(root, facts):
         app = route.strip("/").split("/")[0]
         if route == f"/{app}/" and app in APPS:
             errors += [f"{route}: {e}" for e in packaging_errors(page, app, facts)]
-        if route == f"/{app}/docs/":
+        if route == f"/{app}/docs/" and app in APPS:
             errors += [f"{route}: {e}" for e in demo_errors(page, app, facts)]
         if route == "/":
             errors += [f"{route}: {e}" for e in principle_errors(page)]
