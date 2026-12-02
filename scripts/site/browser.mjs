@@ -13,7 +13,7 @@ import { checkThemes } from './themes.mjs';
 const root = fileURLToPath(new URL('../../site/', import.meta.url));
 const releases = JSON.parse(await readFile(new URL('./releases.json', import.meta.url), 'utf8'));
 const mascots = { imvault: 'imvault-keeper', witmoot: 'witmoot-knight', songstead: 'songstead-jukebox', folkweave: 'folkweave-loom', tidings: 'tidings-town-crier' };
-const routes = ['/', '/imvault/', '/witmoot/', '/songstead/', '/folkweave/', '/tidings/', '/folkweave/docs/', '/tidings/docs/', '/comfylib/', '/principles/', '/imvault/docs/', '/witmoot/docs/', '/songstead/docs/', '/404.html'];
+const routes = ['/', '/imvault/', '/witmoot/', '/songstead/', '/folkweave/', '/tidings/', '/folkweave/docs/', '/tidings/docs/', '/comfylib/', '/overlook/', '/comfysso/', '/principles/', '/imvault/docs/', '/witmoot/docs/', '/songstead/docs/', '/404.html'];
 const screenshotDir = process.env.SCREENSHOT_DIR;
 let server;
 let browser;
@@ -235,6 +235,14 @@ server.serve_forever()
   check(await page.locator('[data-module="comfylib"]').innerText() === `go get github.com/airencracken/comfylib@v${releases.comfylib}`, 'Comfylib command pins the current library release');
   check(await page.getByRole('link', { name: `Comfylib ${releases.comfylib}`, exact: true }).getAttribute('href') === `https://github.com/airencracken/comfylib/releases/tag/v${releases.comfylib}`, 'Comfylib version links to the published release');
   await page.goto(base + '/');
+  for (const [name, app] of [['Overlook', 'overlook'], ['ComfySSO', 'comfysso']]) {
+    await page.getByRole('link', { name, exact: true }).click();
+    await page.waitForURL('**/' + app + '/');
+    check(await page.getByRole('heading', { name, exact: true }).isVisible(), name + ' is discoverable from home');
+    check(await page.getByRole('link', { name: 'Download for Linux' }).getAttribute('href') ===
+      'https://github.com/airencracken/' + app + '/releases/latest', name + ' links to its downloads');
+    await page.goto(base + '/');
+  }
   const ariseRelease=page.getByRole('link',{name:"Latest Arise release",exact:true});
   check(await ariseRelease.isVisible(),'Arise release is visible alongside its experimental status');
   check(await ariseRelease.getAttribute('href')==="https://github.com/airencracken/arise/releases/latest",'Arise release links to matching notes');

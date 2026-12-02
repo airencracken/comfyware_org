@@ -4,5 +4,7 @@
   "songstead": "0.19.3",
   "comfylib": "0.10.0",
   "folkweave": "0.12.1",
-  "tidings": "0.14.0"
+  "tidings": "0.14.0",
+  "overlook": "0.1.0",
+  "comfysso": "0.1.0"
 }

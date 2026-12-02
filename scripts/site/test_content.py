@@ -19,6 +19,7 @@ ROUTES = {"/": "index.html", "/imvault/": "imvault/index.html",
           "/witmoot/": "witmoot/index.html", "/principles/": "principles/index.html",
           "/songstead/": "songstead/index.html", "/comfylib/": "comfylib/index.html", "/404.html": "404.html",
           "/folkweave/": "folkweave/index.html", "/tidings/": "tidings/index.html",
+          "/overlook/": "overlook/index.html", "/comfysso/": "comfysso/index.html",
           **{f"/{app}/docs/": f"{app}/docs/index.html" for app in ("imvault", "witmoot", "songstead", "folkweave", "tidings")}}
 NAV = [("/imvault/", "Imvault"), ("/witmoot/", "Witmoot"), ("/songstead/", "Songstead"), ("/folkweave/", "Folkweave"), ("/tidings/", "Tidings"), ("/principles/", "Principles"), ("/#sponsor", "Sponsor")]
 # Bytes a visitor or social preview crawler downloads for one image.
@@ -33,7 +34,7 @@ PROJECT_MASCOTS = {
 MASCOT_BUDGETS = {"assets/comfy-robot.webp": 45_000, "assets/comfy-robot.png": 100_000}
 MASCOT_BUDGETS.update({"assets/" + filename: 25_000 for filename, _, _ in PROJECT_MASCOTS.values()})
 ICON_BUDGET = 64_000
-RELEASE_NAMES = {"imvault": "Imvault", "witmoot": "Witmoot", "songstead": "Songstead", "comfylib": "Comfylib", "folkweave": "Folkweave", "tidings": "Tidings"}
+RELEASE_NAMES = {"imvault": "Imvault", "witmoot": "Witmoot", "songstead": "Songstead", "comfylib": "Comfylib", "folkweave": "Folkweave", "tidings": "Tidings", "overlook": "Overlook", "comfysso": "ComfySSO"}
 RELEASE_FILE = Path(__file__).with_name("releases.json")
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 
@@ -447,6 +448,19 @@ def validate_site(root):
 
 
 class SiteContractTests(unittest.TestCase):
+    def test_new_apps_have_downloads_hosting_guides_and_gentoo_commands(self):
+        home = Document((SITE / "index.html").read_text())
+        for app in ("overlook", "comfysso"):
+            with self.subTest(app=app):
+                route = f"/{app}/"
+                self.assertIn(route, [attrs["href"] for attrs, _ in home.links])
+                page = Document((SITE / ROUTES[route]).read_text())
+                links = [attrs["href"] for attrs, _ in page.links]
+                repo = f"https://github.com/airencracken/{app}"
+                for path in ("", "/releases/latest", "/blob/master/docs/deployment.md", "/issues"):
+                    self.assertIn(repo + path, links)
+                self.assertIn(f"emerge --ask www-apps/{app}::comfyware", " ".join(page.main_text))
+
     def test_discovery_and_sharex_contract_reject_mutations(self):
         cases = (
             ("/imvault/", "Self-hosted screenshot and photo sharing", "Photo library"),
@@ -465,7 +479,7 @@ class SiteContractTests(unittest.TestCase):
 
     def test_all_app_versions_match_their_release_notes(self):
         versions = release_versions()
-        for route in ("index.html", "imvault/index.html", "witmoot/index.html", "songstead/index.html", "folkweave/index.html", "tidings/index.html", "comfylib/index.html"):
+        for route in ("index.html", "imvault/index.html", "witmoot/index.html", "songstead/index.html", "folkweave/index.html", "tidings/index.html", "comfylib/index.html", "overlook/index.html", "comfysso/index.html"):
             doc = Document((SITE / route).read_text())
             apps = list(versions) if route == "index.html" else [route.split("/")[0]]
             self.assertEqual(release_errors(doc, apps, versions), [])
@@ -534,7 +548,7 @@ class SiteContractTests(unittest.TestCase):
             "assets/comfy-robot.webp", "assets/favicon-64.png", "assets/apple-touch-icon.png", "assets/imvault-gallery.webp",
             "assets/witmoot-board.webp", "assets/imvault-gallery.png", "assets/witmoot-board.png", "assets/songstead-jukebox.png", "assets/songstead-recent.webp", "robots.txt", "sitemap.xml",
             "assets/folkweave-timeline.webp", "assets/tidings-reader.webp",
-            "assets/folkweave-loom.png", "assets/folkweave-loom.webp", "assets/tidings-town-crier.png", "assets/tidings-town-crier.webp",
+            "assets/folkweave-loom.png", "assets/folkweave-loom.webp", "assets/tidings-town-crier.png", "assets/tidings-town-crier.webp", "assets/overlook-lookout.png", "assets/overlook-lookout.webp",
             "assets/imvault-keeper.webp", "assets/witmoot-knight.webp", "assets/songstead-jukebox.webp",
         })
 

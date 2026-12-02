@@ -1,7 +1,7 @@
 # comfyware_org
 
 The website for **comfyware.org**, home of Imvault, Witmoot, Songstead,
-Folkweave, Tidings, Comfylib and the Comfyware principles.
+Folkweave, Tidings, Overlook, ComfySSO, Comfylib, and the Comfyware principles.
 
 It is plain HTML and CSS in `site/`, with local images, system fonts and a small
 optional theme script. There is no build step.
