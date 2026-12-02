@@ -31,7 +31,7 @@
     <section class="hero product-hero" aria-labelledby="welcome">
       <p class="eyebrow">Overlook · Documentation</p><h1 id="welcome">Run your own<br>start page.</h1>
       <p class="intro">Try Overlook on your computer or set it up for several people.</p>
-      <nav class="docs-nav" aria-label="Documentation topics"><a href="#install">Install</a><a href="#local-preview">Try locally</a><a href="#operate">Configure</a><a href="#backups">Back up</a><a href="#upgrades">Upgrade</a><a href="#help">Get help</a></nav>
+      <nav class="docs-nav" aria-label="Documentation topics"><a href="#install">Install</a><a href="#local-preview">Try locally</a><a href="#operate">Configure</a><a href="#terminal">Terminal access</a><a href="#backups">Back up</a><a href="#upgrades">Upgrade</a><a href="#help">Get help</a></nav>
     </section>
     <section id="install" class="section" aria-labelledby="install-heading">
       <h2 id="install-heading">Install Overlook.</h2>
@@ -57,6 +57,7 @@
         <li><a href="https://github.com/airencracken/overlook#task-lists">Taskwarrior and todo.txt</a><p>Point Overlook at existing task exports and choose which accounts can see each list.</p></li>
       </ul>
     </section>
+    <section id="terminal" class="section" aria-labelledby="terminal-heading"><h2 id="terminal-heading">Use the dashboard from a terminal.</h2><p>Run <code>overlook once</code> or <code>curl http://127.0.0.1:8086/</code> against the local preview. Use <code>--widget</code> and <code>--format json</code> to fetch widget data for a script.</p><p>Open <strong>Settings → Terminal access</strong> on a protected dashboard to enroll an SSH public key or create an HTTP token. Enable the SSH listener in your service configuration.</p><p><a href="https://github.com/airencracken/overlook/blob/master/docs/terminal.md">SSH, curl, and widget endpoints</a></p></section>
     <section id="backups" class="section" aria-labelledby="backups-heading">
       <h2 id="backups-heading">Back up and recover.</h2>
       <p>Use the dashboard export and restore controls in Settings to move an individual dashboard as JSON. The export includes its pages, widgets, and preferences.</p>
