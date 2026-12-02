@@ -1,4 +1,4 @@
-"""Keep the five home cards equally useful and visually consistent."""
+"""Keep the home cards useful and visually consistent."""
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -7,6 +7,7 @@ import unittest
 # Every card's demo link uses the same docs anchor; facts.json keeps the
 # app-specific README headings in one place.
 DEMOS = ('imvault', 'witmoot', 'songstead', 'folkweave', 'tidings')
+APPS = (*DEMOS, 'overlook')
 SITE = Path(__file__).resolve().parents[2] / 'site'
 
 
@@ -40,27 +41,32 @@ class Cards(HTMLParser):
 def card_errors(text):
     cards = Cards(text).cards
     errors = []
-    if [card['app'] for card in cards] != list(DEMOS):
-        errors.append('Expected the same five application cards in order')
+    if [card['app'] for card in cards] != list(APPS):
+        errors.append('Expected the application cards in order')
     for card in cards:
         app = card['app']
-        if app not in DEMOS:
-            continue
-        expected = [f'/{app}/', f'/{app}/docs/#demo',
-                    f'/{app}/docs/', f'https://github.com/airencracken/{app}/blob/master/docs/containers.md']
-        if card['links'][:4] != expected:
-            errors.append(app + ': expected Meet, local demo, docs and Docker actions in that order')
+        if app in DEMOS:
+            expected = [f'/{app}/', f'/{app}/docs/#demo',
+                        f'/{app}/docs/', f'https://github.com/airencracken/{app}/blob/master/docs/containers.md']
+            if card['links'][:4] != expected:
+                errors.append(app + ': expected Meet, local demo, docs and Docker actions in that order')
+        if app == 'overlook' and card['links'] != ['/overlook/', 'https://github.com/airencracken/overlook/blob/master/docs/deployment.md']:
+            errors.append('Overlook needs its product page and hosting guide actions')
         if card['preview'] != 'project-preview':
             errors.append(app + ': preview must use the shared frame styling')
     captions = re.findall(r'<figcaption>(.*?)</figcaption>', text)
     pattern = r'[A-Z][^.·<]*, with (?:fictional|sample) [^.·<]+ · <a href="/assets/[\w-]+\.webp">Full screenshot</a>'
-    if len(captions) != 5 or not all(re.fullmatch(pattern, caption) for caption in captions):
+    if len(captions) != len(APPS) or not all(re.fullmatch(pattern, caption) for caption in captions):
         errors.append('Card captions must read "What it shows, with fictional content · Full screenshot"')
-    if text.count('>Try the local demo</a>') != 5:
+    if text.count('>Try the local demo</a>') != len(DEMOS):
         errors.append('Expected five consistently labeled local demo links')
     taglines = re.findall(r'<h3 id="(\w+)-title">.*?</div>\s*<p class="project-tagline">[^<]+</p>', text, re.DOTALL)
-    if taglines != list(DEMOS):
+    if taglines != list(APPS):
         errors.append('Every card needs a tagline under its title')
+    workshop = re.search(r'<section\b[^>]*aria-labelledby="workshop-heading"[^>]*>(.*?)</section>', text, re.DOTALL)
+    sign_in = '<h3><a href="/comfysso/">ComfySSO</a></h3>'
+    if workshop is None or sign_in not in workshop[1] or text.count(sign_in) != 1:
+        errors.append('ComfySSO needs one entry in the workshop')
     return errors
 
 
@@ -103,6 +109,14 @@ def template_errors(text, app):
 class ProjectCardTests(unittest.TestCase):
     def test_all_cards_have_the_same_actions_and_frame(self):
         self.assertEqual(card_errors((SITE / 'index.html').read_text()), [])
+
+    def test_workshop_entry_cannot_disappear_or_move_to_the_software_catalog(self):
+        original = (SITE / 'index.html').read_text()
+        entry = next(line for line in original.splitlines() if '<h3><a href="/comfysso/">' in line)
+        removed = original.replace(entry, '', 1)
+        for mutated in (removed, removed.replace('<div class="project-grid">', entry + '<div class="project-grid">', 1),
+                        original.replace(entry, entry + entry, 1)):
+            self.assertTrue(card_errors(mutated))
 
     def test_missing_wrong_duplicate_or_mislabeled_demo_is_detected(self):
         original = (SITE / 'index.html').read_text()

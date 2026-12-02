@@ -30,6 +30,7 @@ PROJECT_MASCOTS = {
     "songstead": ("songstead-jukebox.webp", "256", "256"),
     "folkweave": ("folkweave-loom.webp", "256", "256"),
     "tidings": ("tidings-town-crier.webp", "256", "270"),
+    "overlook": ("overlook-lookout.webp", "256", "256"),
 }
 MASCOT_BUDGETS = {"assets/comfy-robot.webp": 45_000, "assets/comfy-robot.png": 100_000}
 MASCOT_BUDGETS.update({"assets/" + filename: 25_000 for filename, _, _ in PROJECT_MASCOTS.values()})
@@ -267,7 +268,8 @@ def initial_app_errors(doc, route):
 
 def project_screenshot_errors(doc, apps):
     errors = []
-    filenames = {"folkweave": "folkweave-timeline.webp", "tidings": "tidings-reader.webp"}
+    filenames = {"folkweave": "folkweave-timeline.webp", "tidings": "tidings-reader.webp",
+                 "overlook": "overlook-dashboard.webp"}
     for app in apps:
         images = [attrs for attrs in doc.tags["img"] if attrs.get("data-screenshot") == app]
         if len(images) != 1:
@@ -328,7 +330,7 @@ def validate_site(root):
         errors.extend(f"{route}: {error}" for error in initial_app_errors(doc, route))
         errors.extend(f"{route}: {error}" for error in project_mascot_errors(doc, route))
         if route == "/":
-            errors.extend(f"{route}: {error}" for error in project_screenshot_errors(doc, ["folkweave", "tidings"]))
+            errors.extend(f"{route}: {error}" for error in project_screenshot_errors(doc, ["folkweave", "tidings", "overlook"]))
         apps = list(versions) if route == "/" else [route.strip("/")] if route.strip("/") in versions else []
         errors.extend(f"{route}: {error}" for error in release_errors(doc, apps, versions))
         errors.extend(f"{route}: {error}" for error in doc.errors)
@@ -548,7 +550,7 @@ class SiteContractTests(unittest.TestCase):
             "assets/comfy-robot.webp", "assets/favicon-64.png", "assets/apple-touch-icon.png", "assets/imvault-gallery.webp",
             "assets/witmoot-board.webp", "assets/imvault-gallery.png", "assets/witmoot-board.png", "assets/songstead-jukebox.png", "assets/songstead-recent.webp", "robots.txt", "sitemap.xml",
             "assets/folkweave-timeline.webp", "assets/tidings-reader.webp",
-            "assets/folkweave-loom.png", "assets/folkweave-loom.webp", "assets/tidings-town-crier.png", "assets/tidings-town-crier.webp", "assets/overlook-lookout.png", "assets/overlook-lookout.webp",
+            "assets/folkweave-loom.png", "assets/folkweave-loom.webp", "assets/tidings-town-crier.png", "assets/tidings-town-crier.webp", "assets/overlook-lookout.png", "assets/overlook-lookout.webp", "assets/overlook-dashboard.webp",
             "assets/imvault-keeper.webp", "assets/witmoot-knight.webp", "assets/songstead-jukebox.webp",
         })
 
@@ -625,7 +627,7 @@ class ImageSizeTests(unittest.TestCase):
 
 
 class ProjectMascotTests(unittest.TestCase):
-    def test_all_five_apps_have_matching_mascots(self):
+    def test_all_app_cards_have_matching_mascots(self):
         for route in ["/", *(f"/{app}/" for app in PROJECT_MASCOTS)]:
             with self.subTest(route=route):
                 text = (SITE / ROUTES[route]).read_text()

@@ -12,7 +12,7 @@ import { checkThemes } from './themes.mjs';
 
 const root = fileURLToPath(new URL('../../site/', import.meta.url));
 const releases = JSON.parse(await readFile(new URL('./releases.json', import.meta.url), 'utf8'));
-const mascots = { imvault: 'imvault-keeper', witmoot: 'witmoot-knight', songstead: 'songstead-jukebox', folkweave: 'folkweave-loom', tidings: 'tidings-town-crier' };
+const mascots = { imvault: 'imvault-keeper', witmoot: 'witmoot-knight', songstead: 'songstead-jukebox', folkweave: 'folkweave-loom', tidings: 'tidings-town-crier', overlook: 'overlook-lookout' };
 const routes = ['/', '/imvault/', '/witmoot/', '/songstead/', '/folkweave/', '/tidings/', '/folkweave/docs/', '/tidings/docs/', '/comfylib/', '/overlook/', '/comfysso/', '/principles/', '/imvault/docs/', '/witmoot/docs/', '/songstead/docs/', '/404.html'];
 const screenshotDir = process.env.SCREENSHOT_DIR;
 let server;
@@ -105,11 +105,12 @@ server.serve_forever()
         check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route}: overflow at ${width}px`);
         check(await page.locator('h1').count() === 1, `${route}: one main heading`);
         if (route === '/') {
-          check(await page.locator('#software .project-mascot').count() === 5, 'Every app card has its mascot');
+          const appCount = Object.keys(mascots).length;
+          check(await page.locator('#software .project-mascot').count() === appCount, 'Every app card has its mascot');
           const colors = await page.locator('#software .project-preview').evaluateAll(items => items.map(item => getComputedStyle(item).backgroundColor));
-          check(colors.length === 5 && new Set(colors).size === 1, `All five preview frames share a color in ${colorScheme} at ${width}px`);
+          check(colors.length === appCount && new Set(colors).size === 1, `Preview frames share a color in ${colorScheme} at ${width}px`);
           const demos = page.locator('#software .project-links').getByRole('link', { name: 'Try the local demo', exact: true });
-          check(await demos.count() === 5, 'Every app card has the same local demo action');
+          check(await demos.count() === 5, 'The five local demo links are visible on their cards');
           for (const [app, filename] of Object.entries(mascots)) {
             const image = page.locator(`.project[aria-labelledby="${app}-title"] .project-mascot[data-mascot="${app}"]`);
             check(await image.count() === 1 && await image.isVisible(), `${app}: visible mascot in its home card`);
@@ -139,8 +140,9 @@ server.serve_forever()
             const box = card.getBoundingClientRect();
             return { top: box.top, width: box.width };
           }));
-          check(cards.length === 5 && cards.every(card => Math.abs(card.width-cards[0].width) < 1) && cards.slice(0,3).every(card => Math.abs(card.top-cards[0].top) < 1) && Math.abs(cards[3].top-cards[4].top) < 1, 'Five equal app cards on desktop');
-
+          check(cards.length === 6 && cards.every(card => Math.abs(card.width - cards[0].width) < 1)
+            && cards.slice(0, 3).every(card => Math.abs(card.top - cards[0].top) < 1)
+            && cards.slice(3).every(card => Math.abs(card.top - cards[3].top) < 1), 'Six equal app cards fill two rows on desktop');
         }
         if (route === '/' || route === '/songstead/') {
           const screenshot = await page.locator('img[src="/assets/songstead-recent.webp"]').evaluate(image => {
@@ -235,15 +237,19 @@ server.serve_forever()
   check(await page.locator('[data-module="comfylib"]').innerText() === `go get github.com/airencracken/comfylib@v${releases.comfylib}`, 'Comfylib command pins the current library release');
   check(await page.getByRole('link', { name: `Comfylib ${releases.comfylib}`, exact: true }).getAttribute('href') === `https://github.com/airencracken/comfylib/releases/tag/v${releases.comfylib}`, 'Comfylib version links to the published release');
   await page.goto(base + '/');
-  for (const [name, app] of [['Overlook', 'overlook'], ['ComfySSO', 'comfysso']]) {
-    check(await page.locator('#software').getByRole('link', { name, exact: true }).isVisible(), name + ' is in the software catalog');
-    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name, exact: true }).click();
+  for (const [name, app, section, link] of [
+    ['Overlook', 'overlook', '#software .project', 'Meet Overlook'],
+    ['ComfySSO', 'comfysso', '.workshop-links', 'ComfySSO'],
+  ]) {
+    await page.locator(section).getByRole('link', { name: link, exact: true }).click();
     await page.waitForURL('**/' + app + '/');
     check(await page.getByRole('link', { name, exact: true }).getAttribute('aria-current') === 'page',
       name + ' is marked as the current page');
     check(await page.getByRole('heading', { name, exact: true }).isVisible(), name + ' is discoverable from home');
     check(await page.getByRole('link', { name: 'Download for Linux' }).getAttribute('href') ===
       'https://github.com/airencracken/' + app + '/releases/latest', name + ' links to its downloads');
+    await page.getByRole('link', { name: 'All our software', exact: true }).click();
+    check(new URL(page.url()).hash === (app === 'comfysso' ? '#workshop-heading' : '#software'), name + ' links back to its homepage section');
     await page.goto(base + '/');
   }
   const ariseRelease=page.getByRole('link',{name:"Latest Arise release",exact:true});

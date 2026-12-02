@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Comfyware — Software for your people</title>
-  <meta name="description" content="Five small open-source apps you can host for friends and family: photos, conversations, music, a private timeline, and RSS reading.">
+  <meta name="description" content="Self-hosted apps for friends and family. Share photos and music, keep in touch, read RSS, and build your own start page.">
   <link rel="canonical" href="https://comfyware.org/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Comfyware — Software for your people">
@@ -38,10 +38,6 @@
     </section>
     <section id="software" class="section" aria-labelledby="software-heading">
       <div class="section-heading"><div><p class="eyebrow">The software</p><h2 id="software-heading">Photos, conversations, music, and more.</h2></div><p>Self-host the apps you want. Shared sign-in is optional.</p></div>
-      <div class="features project-summaries">
-        <div><h3><a href="/overlook/">Overlook</a></h3><p>A self-hosted start page for the things you check throughout the day.</p><p class="release-version">Current release <a data-release="overlook" href="https://github.com/airencracken/overlook/releases/tag/v0.1.0">Overlook 0.1.0</a></p></div>
-        <div><h3><a href="/comfysso/">ComfySSO</a></h3><p>One optional sign-in for your Comfyware apps.</p><p class="release-version">Current release <a data-release="comfysso" href="https://github.com/airencracken/comfysso/releases/tag/v0.1.0">ComfySSO 0.1.0</a></p></div>
-      </div>
       <div class="project-grid">
         <article class="project" aria-labelledby="imvault-title">
           <div class="project-copy"><img class="project-mascot" data-mascot="imvault" src="/assets/imvault-keeper.webp" width="256" height="256" alt="Imvault’s smiling blue photo vault" loading="lazy" decoding="async">
@@ -93,6 +89,16 @@
           </div>
           <figure class="project-preview"><a href="/assets/tidings-reader.webp" aria-label="View the full Tidings screenshot"><img data-screenshot="tidings" src="/assets/tidings-reader.webp" width="1280" height="1000" alt="Tidings’ reading table with stories, sources, and personal reading controls" loading="lazy" decoding="async"></a><figcaption>The reading table, with fictional stories · <a href="/assets/tidings-reader.webp">Full screenshot</a></figcaption></figure>
         </article>
+        <article class="project" aria-labelledby="overlook-title">
+          <div class="project-copy"><img class="project-mascot" data-mascot="overlook" src="/assets/overlook-lookout.webp" width="256" height="256" alt="Overlook’s smiling fire lookout tower" loading="lazy" decoding="async">
+            <div class="project-label"><h3 id="overlook-title">Overlook</h3><span class="project-kind">Personal start page</span></div>
+            <p class="project-tagline">A start page for the things you check throughout the day.</p>
+            <p>Arrange your own dashboard with links, clocks, weather, feeds, and task lists.</p>
+            <p class="release-version">Current release <a data-release="overlook" href="https://github.com/airencracken/overlook/releases/tag/v0.1.0">Overlook 0.1.0</a></p>
+            <div class="project-links"><a href="/overlook/">Meet Overlook <span aria-hidden="true">→</span></a><a href="https://github.com/airencracken/overlook/blob/master/docs/deployment.md">Hosting guide</a></div>
+          </div>
+          <figure class="project-preview"><a href="/assets/overlook-dashboard.webp" aria-label="View the full Overlook screenshot"><img data-screenshot="overlook" src="/assets/overlook-dashboard.webp" width="1280" height="1000" alt="An Overlook dashboard with quick links, world clocks, a weekend checklist, and notes" loading="lazy" decoding="async"></a><figcaption>The dashboard, with sample widgets · <a href="/assets/overlook-dashboard.webp">Full screenshot</a></figcaption></figure>
+        </article>
       </div>
     </section>
     <section id="about" class="section" aria-labelledby="about-heading">
@@ -113,6 +119,7 @@
     <section class="section workshop" aria-labelledby="workshop-heading">
       <div><p class="eyebrow">Around the workshop</p><h2 id="workshop-heading">A few useful tools, too.</h2></div>
       <div class="workshop-links">
+        <div><h3><a href="/comfysso/">ComfySSO</a></h3><p>One optional sign-in for the Comfyware apps you host.</p><p class="release-version">Current release <a data-release="comfysso" href="https://github.com/airencracken/comfysso/releases/tag/v0.1.0">ComfySSO 0.1.0</a></p><p><a href="https://github.com/airencracken/comfysso/blob/master/docs/deployment.md">Hosting guide</a></p></div>
         <div><h3><a href="/comfylib/">Comfylib</a></h3><p>The shared Go library for setup, accounts, security, and backups.</p><p class="release-version">Used by the current apps: <a data-release="comfylib" href="https://github.com/airencracken/comfylib/releases/tag/v0.10.0">Comfylib 0.10.0</a></p><p><a href="/comfylib/">Explore the library</a> · <a href="https://github.com/airencracken/comfylib">Source and documentation</a></p></div>
         <div><h3><a href="https://github.com/airencracken/comfyware#add-the-overlay">The Comfyware Gentoo overlay <span aria-hidden="true">↗</span></a></h3><p>Install Comfyware with Portage, services included.</p></div>
         <p class="workshop-note">Also on the workbench: <a href="https://github.com/airencracken/arise">Arise</a>, experimental Gentoo package tooling in Go. <a href="https://github.com/airencracken/arise/releases/latest">Latest Arise release</a></p>

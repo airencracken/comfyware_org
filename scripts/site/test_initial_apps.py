@@ -24,7 +24,7 @@ class InitialAppTests(unittest.TestCase):
     def test_home_and_product_screenshots_reject_missing_metadata(self):
         for relative in ("index.html", "folkweave/index.html", "tidings/index.html"):
             original = (SITE / relative).read_text()
-            apps = ["folkweave", "tidings"] if relative == "index.html" else [relative.split("/")[0]]
+            apps = ["folkweave", "tidings", "overlook"] if relative == "index.html" else [relative.split("/")[0]]
             self.assertEqual(project_screenshot_errors(Document(original), apps), [])
             for app in apps:
                 for replacement in ('data-removed="'+app+'"', 'data-screenshot="missing"'):

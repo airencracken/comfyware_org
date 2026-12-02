@@ -122,8 +122,8 @@ and location when repeating the check, and record which app pages surfaced.
 The homepage's approach section summarizes the
 [Comfyware principles page](../../site/principles/index.html).
 
-The five released app cards and product pages show matching version labels and links to
-the exact release notes. The workshop section also shows Arise's release while
+The app cards and product pages show matching version labels and links to
+the exact release notes. The workshop section shows ComfySSO's release and Arise's release while
 retaining its experimental status. `releases.json` records the currently published stable
 versions; update it with those labels and links during each release.
 `facts.json` records facts several pages repeat: the Go version, each app's
@@ -180,6 +180,11 @@ PNG versions of Imvault and Witmoot remain available for social preview cards
   `/tmp/songstead-recent.png` by default; `SCREENSHOT_OUTPUT` overrides that
   destination. Convert it to WebP after capturing.
 
+- `assets/overlook-dashboard.webp` shows Overlook 0.1.0 running locally with a
+  sample two-column dashboard. Quick links, world clocks, a weekend checklist,
+  and notes fill a 1280 × 1000 viewport. The capture uses example.org links, a
+  fixed browser time, and no external requests.
+
 For example, with Pillow installed for asset maintenance:
 
 ```sh
@@ -227,7 +232,7 @@ repository, outside the public website.
 
 ## App mascots
 
-All five app cards and product headers display their app's existing mascot.
+All app cards and their product headers display the app's existing mascot.
 Cards use a consistent 100 by 106 pixel box with `object-fit: contain`;
 product artwork is 220 pixels wide beside the copy on desktop, or 140 pixels
 wide above the copy on mobile. Keep the `data-mascot` identifier on each image
