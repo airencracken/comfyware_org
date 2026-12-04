@@ -48,6 +48,17 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn('Add a muted topic', tidings)
         self.assertIn('Search or Saved', tidings)
 
+    def test_overlook_invitation_and_shared_sign_in_help(self):
+        docs = Document((SITE / 'overlook/docs/index.html').read_text())
+        self.assertIn('https://github.com/airencracken/overlook#invitations-and-registration',
+                      {attrs.get('href') for attrs in docs.tags['a']})
+        self.assertIn('create a single-use link', ' '.join(docs.main_text))
+        self.assertIn('accent highlight on today’s calendar date', ' '.join(docs.main_text))
+        product = Document((SITE / 'overlook/index.html').read_text())
+        self.assertIn('Registration starts invite-only', ' '.join(product.main_text))
+        shared = Document((SITE / 'comfysso/index.html').read_text())
+        self.assertIn('Members join under each app’s registration rules', ' '.join(shared.main_text))
+
     def test_all_five_apps_explain_the_common_setup_interface(self):
         for app in (*APPS, 'folkweave', 'tidings'):
             with self.subTest(app=app):
