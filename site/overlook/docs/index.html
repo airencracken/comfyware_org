@@ -37,7 +37,7 @@
       <h2 id="install-heading">Install Overlook.</h2>
       <ul class="guide-list">
         <li><a href="https://github.com/airencracken/overlook/releases/latest">Linux downloads and checksums</a><p>Choose the amd64 or arm64 archive. Each includes the binary and service examples for OpenRC and systemd.</p></li>
-        <li><a href="https://github.com/airencracken/comfyware#add-the-overlay">Gentoo overlay</a><p>Install from source with the service files included.</p><pre><code>emerge --ask www-apps/overlook::comfyware</code></pre></li>
+        <li><a href="https://github.com/airencracken/comfyware#add-the-overlay">Gentoo overlay</a><p>Install from source with OpenRC and systemd files, a man page, and an Info guide. The <code>ssh</code> USE flag controls the optional SSH listener.</p><pre><code>emerge --ask www-apps/overlook::comfyware</code></pre></li>
         <li><a href="https://github.com/airencracken/overlook#run-locally">Build from source</a><p>Build the Go binary and run it on your own computer.</p></li>
       </ul>
     </section>
@@ -51,13 +51,17 @@
       <h2 id="operate-heading">Configure accounts and connectors.</h2>
       <ul class="guide-list">
         <li><a href="https://github.com/airencracken/overlook/blob/master/docs/deployment.md">Hosting guide</a><p>Set up the service account, named users, and HTTPS. OpenRC settings live in <code>/etc/conf.d/overlook</code>. Systemd reads <code>/etc/overlook/overlook.env</code>.</p></li>
-        <li><a href="https://github.com/airencracken/overlook#named-accounts">Named accounts</a><p>Use <code>overlook user-hash yourname</code> to generate an entry for the private users file. Configure its path with <code>OVERLOOK_USERS_FILE</code>.</p></li>
+        <li><a href="https://github.com/airencracken/overlook#named-accounts">Named accounts</a><p>Use <code>overlook user-hash yourname</code> to generate an entry for the private users file. Configure its path with <code>OVERLOOK_USERS_FILE</code>. Use <code>overlook list-users</code> to find your login. Stop the service before using <code>overlook reset-password USERNAME</code> or <code>overlook rename-user OLD_NAME NEW_NAME</code>.</p></li>
         <li><a href="https://github.com/airencracken/overlook#optional-community-sign-in">Optional shared sign-in</a><p>Connect named accounts to ComfySSO or another OpenID Connect provider.</p></li>
         <li><a href="https://github.com/airencracken/overlook#connectors">Weather, feeds, maps, and directions</a><p>Choose the services each dashboard uses and configure links to your Comfyware apps.</p></li>
         <li><a href="https://github.com/airencracken/overlook#task-lists">Taskwarrior and todo.txt</a><p>Point Overlook at existing task exports and choose which accounts can see each list.</p></li>
       </ul>
     </section>
-    <section id="terminal" class="section" aria-labelledby="terminal-heading"><h2 id="terminal-heading">Use the dashboard from a terminal.</h2><p>Run <code>overlook once</code> or <code>curl http://127.0.0.1:8086/</code> against the local preview. Use <code>--widget</code> and <code>--format json</code> to fetch widget data for a script.</p><p>Open <strong>Settings → Terminal access</strong> on a protected dashboard to enroll an SSH public key or create an HTTP token. Enable the SSH listener in your service configuration.</p><p><a href="https://github.com/airencracken/overlook/blob/master/docs/terminal.md">SSH, curl, and widget endpoints</a></p></section>
+    <section id="terminal" class="section" aria-labelledby="terminal-heading"><h2 id="terminal-heading">Use the dashboard from a terminal.</h2><p>Run <code>overlook once</code> or <code>curl http://127.0.0.1:8086/</code> against the local preview. Use <code>--widget</code> and <code>--format json</code> to fetch widget data for a script.</p><p>Open <strong>Settings → Terminal access</strong> on a protected dashboard to enroll an SSH public key or create an HTTP token. Enable the SSH listener in your service configuration. For curl, save your HTTP token in a private file with mode 0600 and send it as a bearer header.</p>
+      <pre><code>printf 'Authorization: Bearer %s\n' "$(cat "$HOME/.config/overlook/token")" |
+  curl -fsS -H @- 'https://overlook.example.org/terminal?format=ansi&amp;width=100'</code></pre>
+      <p>ANSI output uses your saved colors and layout. Request <code>format=text</code> for plain text or <code>format=json</code> for scripts. The packaged <code>man overlook</code> and <code>info overlook</code> include more examples.</p>
+      <p><a href="https://github.com/airencracken/overlook/blob/master/docs/terminal.md">SSH, curl, and widget endpoints</a></p></section>
     <section id="backups" class="section" aria-labelledby="backups-heading">
       <h2 id="backups-heading">Back up and recover.</h2>
       <p>Use the dashboard export and restore controls in Settings to move an individual dashboard as JSON. The export includes its pages, widgets, and preferences.</p>
