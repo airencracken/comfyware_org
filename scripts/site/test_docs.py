@@ -1,4 +1,5 @@
 """Docs discovery, editorial budgets, route/schema contracts and regressions."""
+from html import unescape
 from pathlib import Path
 import re
 import shutil
@@ -27,6 +28,25 @@ class DocumentationTests(unittest.TestCase):
             with self.subTest(before=before):
                 self.assertIn(before, original)
                 self.assertTrue(editorial_errors(Document(original.replace(before, after, 1)), route))
+
+    def test_terminal_guides_include_curl_credentials_and_package_help(self):
+        docs = unescape((SITE / 'overlook/docs/index.html').read_text())
+        example = re.search(r'<pre><code>(printf .*?)</code></pre>', docs, flags=re.S)
+        self.assertIsNotNone(example)
+        self.assertIn(r"printf 'Authorization: Bearer %s\n'", example[1])
+        self.assertIn('curl -fsS -H @-', example[1])
+        self.assertIn('/terminal?format=ansi&width=100', example[1])
+        for command in ('overlook list-users', 'overlook reset-password', 'overlook rename-user',
+                        'man overlook', 'info overlook'):
+            self.assertIn(command, docs)
+        for app in ('overlook', 'tidings', 'witmoot'):
+            with self.subTest(app=app):
+                page = (SITE / app / 'docs/index.html').read_text()
+                self.assertIn('<code>ssh</code>', page)
+                self.assertIn('Info', page)
+        tidings = (SITE / 'tidings/docs/index.html').read_text()
+        self.assertIn('Add a muted topic', tidings)
+        self.assertIn('Search or Saved', tidings)
 
     def test_all_five_apps_explain_the_common_setup_interface(self):
         for app in (*APPS, 'folkweave', 'tidings'):
