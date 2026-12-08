@@ -494,6 +494,15 @@ class SiteContractTests(unittest.TestCase):
             apps = list(versions) if route == "index.html" else [route.split("/")[0]]
             self.assertEqual(release_errors(doc, apps, versions), [])
 
+    def test_home_links_to_the_new_features_of_each_application(self):
+        home = Document((SITE / "index.html").read_text())
+        targets = {attrs["href"] for attrs, _ in home.links if attrs["href"].endswith("#latest")}
+        self.assertEqual(targets, {f"/{app}/#latest" for app in ("imvault", "witmoot", "songstead", "folkweave", "tidings", "overlook")})
+        for href in targets:
+            route = urlsplit(href).path
+            page = (SITE / ROUTES[route]).read_text()
+            self.assertIn('id="latest"', page)
+
     def test_release_link_mutations_are_rejected(self):
         versions = release_versions()
         original = (SITE / "index.html").read_text()

@@ -77,6 +77,8 @@ p + p { margin-top: 1rem; }
 .section-heading .eyebrow { margin-bottom: 10px; }
 .section-heading > p { color: var(--muted); font-size: .9rem; max-width: 245px; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; }
+.release-updates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: .9rem 1.8rem; padding-inline-start: 1.2em; }
+.release-updates a { font-weight: 650; }
 .project { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
 .project-copy { padding: 24px; flex: 1; display: flex; flex-direction: column; }
 .project-label { display: flex; flex-direction: column; align-items: start; gap: 3px; margin-bottom: 14px; }
