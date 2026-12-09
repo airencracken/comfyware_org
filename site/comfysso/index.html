@@ -33,7 +33,7 @@
         <h1 id="welcome">ComfySSO</h1>
         <p class="intro">One optional sign-in for your Comfyware apps.</p>
         <p>ComfySSO sets up Dex as a self-hosted OpenID Connect provider with SQLite. Connect your existing accounts and use the same sign-in across the apps you choose.</p>
-        <p class="release-version">Current release <a data-release="comfysso" href="https://github.com/airencracken/comfysso/releases/tag/v0.1.2">ComfySSO 0.1.2</a></p>
+        <p class="release-version">Current release <a data-release="comfysso" href="https://github.com/airencracken/comfysso/releases/tag/v0.1.3">ComfySSO 0.1.3</a></p>
         <div class="hero-links"><a class="button" href="https://github.com/airencracken/comfysso/releases/latest">Download for Linux</a><a class="text-link" href="https://github.com/airencracken/comfysso/blob/master/docs/deployment.md">Hosting guide</a><a class="text-link" href="https://github.com/airencracken/comfysso">Source</a><a class="text-link" href="https://github.com/airencracken/comfysso/issues">Help and bugs</a></div>
       </div>
     </section>
@@ -47,6 +47,10 @@
       <h2 id="gentoo-heading">Install on Gentoo</h2>
       <pre><code>emerge --ask www-apps/comfysso::comfyware</code></pre>
       <p>Use the <a href="https://github.com/airencracken/comfyware#add-the-overlay">Comfyware overlay</a> for the source build and OpenRC or systemd service files.</p>
+    </section>
+    <section id="latest" class="section" aria-labelledby="latest-heading">
+      <h2 id="latest-heading">Check shared sign-in from the command line</h2>
+      <p>The doctor command checks Dex discovery, app health, and sign-in redirects. It can also check installed settings offline.</p>
     </section>
   </main>
   <footer class="site-footer wrap"><p>Comfyware · A little corner of the internet, together.<br>Made by <a href="https://github.com/airencracken">Marcus</a>.</p><div class="footer-links"><a href="/principles/">Principles</a><a href="https://github.com/airencracken/comfyware_org">Source</a></div></footer>
