@@ -228,7 +228,7 @@ class FactTests(unittest.TestCase):
             ("songstead/index.html", "Linux binaries, and a Gentoo overlay", "Linux binaries, and Gentoo packaging", "product note"),
             ("songstead/index.html", "binary and source guide", "binary and Debian package guide", "not mention Debian"),
             ("imvault/index.html", "Debian packages, and a Gentoo overlay", "and a Gentoo overlay", "product note"),
-            ("comfylib/index.html", "Go 1.26.11", "Go 1.26", "Go requirement"),
+            ("comfylib/index.html", "Go 1.26.12", "Go 1.26", "Go requirement"),
             ("imvault/index.html", '<span aria-hidden="true">←</span> All our software', "All our software", "hidden ← arrow"),
             ("comfylib/index.html", "</span> All our software", "</span> Back to Comfyware", "Back link text"),
             ("tidings/docs/index.html", 'id="demo"', 'id="try"', "#demo item"),
