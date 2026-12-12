@@ -32,7 +32,10 @@
       <li><a href="https://github.com/airencracken/witmoot/blob/master/docs/releases.md">Downloads, checksums, and installation</a><p>Pick a release and follow the steps for your system.</p></li>
       <li><a href="https://github.com/airencracken/comfyware#add-the-overlay">Gentoo overlay</a><p>Install with Portage, service files, and man and Info pages. The <code>ssh</code> USE flag builds the optional SSH interface. See <code>man witmoot</code> or <code>info witmoot</code> for key enrollment and posting examples.</p></li>
       <li><a href="https://github.com/airencracken/witmoot#readme">Build from source</a><p>Build steps and development notes.</p></li>
-      <li id="demo"><a href="https://github.com/airencracken/witmoot#come-on-in">Try the local demo</a><p>Build with Go 1.26.12 or newer and run a throwaway copy with sample content.</p></li>
+      <li id="demo"><a href="https://github.com/airencracken/witmoot#come-on-in">Try the local demo</a><p>Use Git, Make and Go 1.26.12 or newer in a fresh folder. Run a local copy with sample content.</p>
+        <pre><code>git clone --depth 1 --branch v0.32.0 https://github.com/airencracken/witmoot.git &amp;&amp;
+make -C witmoot demo</code></pre>
+        <p>Open <code>http://127.0.0.1:8082</code> and use the sign-in details from the terminal. Press Ctrl C to stop.</p></li>
     </ul></section>
     <section id="operate" class="section" aria-labelledby="operate-heading"><h2 id="operate-heading">Configure and look after it.</h2><ul class="guide-list">
         <li><a href="https://github.com/airencracken/witmoot/blob/master/docs/deployment.md">Configuration and services</a><p>Owner provisioning, instance settings, and service operation.</p></li>

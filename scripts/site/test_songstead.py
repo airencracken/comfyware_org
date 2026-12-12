@@ -49,9 +49,11 @@ class SongsteadTests(unittest.TestCase):
         for path in ('index.html', 'songstead/index.html'):
             document = Document((SITE / path).read_text())
             screenshots = [tag for tag in document.tags['img'] if tag.get('src') == '/assets/songstead-recent.webp']
-            self.assertEqual(len(screenshots), 1)
-            self.assertEqual((screenshots[0]['width'], screenshots[0]['height']), ('1280', '1218'))
-            self.assertIn('recommendations', screenshots[0]['alt'])
+            # The home guide and the project card both use the original screenshot.
+            self.assertEqual(len(screenshots), 2 if path == 'index.html' else 1)
+            for image in screenshots:
+                self.assertEqual((image['width'], image['height']), ('1280', '1218'))
+                self.assertIn('recommendations', image['alt'])
         self.assertIn('fictional music, local sample artwork and demo accounts', (SITE / 'songstead/index.html').read_text())
 
     def test_missing_route_and_artwork_fail_validation(self):

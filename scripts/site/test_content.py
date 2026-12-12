@@ -239,6 +239,8 @@ def library_errors(doc, route, versions):
         for link in ("https://github.com/airencracken/comfylib", "https://pkg.go.dev/github.com/airencracken/comfylib", "/imvault/", "/witmoot/", "/songstead/"):
             if link not in links:
                 errors.append("Library page must expose source, reference and companion apps")
+        if f"https://github.com/airencracken/comfylib/blob/v{versions['comfylib']}/LICENSE" not in links:
+            errors.append("Link to the license of the pinned library")
         if "https://github.com/airencracken/comfylib/releases/latest" not in links:
             errors.append("Library page must link to the latest library release")
         if any(attrs.get("data-container") for attrs in doc.tags["a"]):
@@ -368,7 +370,10 @@ def validate_site(root):
             errors.append(f"{route}: Incorrect canonical URL")
         if route == "/404.html" and names.get("robots") != "noindex":
             errors.append(f"{route}: Error page must be noindex")
-        if (doc.tags["script"] != [{"src": "/assets/theme.js"}] or doc.inline_script
+        scripts = [{"src": "/assets/theme.js"}]
+        if route == "/":
+            scripts.append({"defer": None, "src": "/assets/connect.js"})
+        if (doc.tags["script"] != scripts or doc.inline_script
                 or doc.tags["iframe"] or doc.tags["form"] or doc.tags["base"]):
             errors.append(f"{route}: Unexpected active content")
         if text.find('<script src="/assets/theme.js"></script>') > text.find('rel="stylesheet"'):
@@ -563,7 +568,7 @@ class SiteContractTests(unittest.TestCase):
 
     def test_no_private_or_build_files_in_public_root(self):
         self.assertEqual({str(p.relative_to(SITE)) for p in SITE.rglob("*") if p.is_file()}, {
-            *ROUTES.values(), "assets/site.css", "assets/theme.js", "assets/mark.svg", "assets/comfy-robot.png",
+            *ROUTES.values(), "assets/site.css", "assets/theme.js", "assets/connect.js", "assets/mark.svg", "assets/comfy-robot.png",
             "assets/comfy-robot.webp", "assets/favicon-64.png", "assets/apple-touch-icon.png", "assets/imvault-gallery.webp",
             "assets/witmoot-board.webp", "assets/imvault-gallery.png", "assets/witmoot-board.png", "assets/songstead-jukebox.png", "assets/songstead-recent.webp", "robots.txt", "sitemap.xml",
             "assets/folkweave-timeline.webp", "assets/tidings-reader.webp",
@@ -578,6 +583,8 @@ class SiteContractTests(unittest.TestCase):
             ('id="software"', 'id="main"', "Duplicate IDs"),
             ('</head>', '<script src="/bad.js"></script></head>', "Unexpected active content"),
             ('src="/assets/theme.js"', 'src="https://example.com/theme.js"', "Unexpected active content"),
+            ('<script defer src="/assets/connect.js"></script>', '', "Unexpected active content"),
+            ('defer src="/assets/connect.js"', 'src="/assets/connect.js"', "Unexpected active content"),
             ('</script>', 'alert(1)</script>', "Unexpected active content"),
             ('<script src="/assets/theme.js">', '<script defer src="/assets/theme.js">', "Unexpected active content"),
             ('href="/assets/favicon-64.png"', 'href="/assets/mark.svg"', "Missing mascot favicon"),

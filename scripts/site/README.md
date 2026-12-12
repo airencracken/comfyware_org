@@ -1,12 +1,14 @@
 # Comfyware website
 
-The public website lives in `site/`: plain HTML, one stylesheet, a small theme
-script, and local assets. There is no frontend framework, build step, remote font,
+The public website lives in `site/`: plain HTML, one stylesheet, local assets
+and two small scripts. There is no frontend framework, build step, remote font,
 or analytics. The site follows the device's light/dark preference by default.
 The header's System/Light/Dark control saves an explicit choice in localStorage
 and synchronizes it across tabs. If storage is blocked, the choice works for the
 current page. Without JavaScript, the site still follows the device preference
-and all content and navigation work; the theme control stays hidden.
+and the app guide works with native radio controls. The theme control and Apps
+menu builder stay hidden. The builder on the home page produces a JSON list
+for the apps’ environment settings. It never stores addresses or contacts them.
 The Node dependencies in this directory are only for browser and accessibility tests.
 
 ## Preview
@@ -125,7 +127,11 @@ The homepage's approach section summarizes the
 The app cards and product pages show matching version labels and links to
 the exact release notes. The workshop section shows ComfySSO's release and Arise's release while
 retaining its experimental status. `releases.json` records the currently published stable
-versions; update it with those labels and links during each release.
+versions. Update it with those labels and links during each release.
+Before deploying a prepared release catalog, run `make check-releases` after
+publishing. It compares every version and tag link with GitHub’s public latest
+release for that project. The check is read-only and separate from the offline
+test suite and deployment. It does not verify package contents or images.
 `facts.json` records facts several pages repeat: the Go version, each app's
 packaging formats and README demo heading. `test_facts.py` checks every page
 against it, along with back links and lists that should name all five apps. Content

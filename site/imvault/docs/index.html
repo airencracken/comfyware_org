@@ -32,7 +32,10 @@
       <li><a href="https://github.com/airencracken/imvault/blob/master/docs/releases.md">Downloads, checksums, and installation</a><p>Pick a release and follow the steps for your system.</p></li>
       <li><a href="https://github.com/airencracken/comfyware#add-the-overlay">Gentoo overlay</a><p>Install with Portage, services included.</p></li>
       <li><a href="https://github.com/airencracken/imvault#readme">Build from source</a><p>Build steps and development notes.</p></li>
-      <li id="demo"><a href="https://github.com/airencracken/imvault#come-on-in">Try the local demo</a><p>Build with Go 1.26.12 or newer and run a throwaway copy with sample content.</p></li>
+      <li id="demo"><a href="https://github.com/airencracken/imvault#come-on-in">Try the local demo</a><p>Use Git, Make and Go 1.26.12 or newer in a fresh folder. You’ll also need Bash and curl. Run a local copy with sample content.</p>
+        <pre><code>git clone --depth 1 --branch v0.35.0 https://github.com/airencracken/imvault.git &amp;&amp;
+make -C imvault demo</code></pre>
+        <p>Open <code>http://127.0.0.1:8080</code> and use the sign-in details from the terminal. Press Ctrl C to stop.</p></li>
     </ul></section>
     <section id="operate" class="section" aria-labelledby="operate-heading"><h2 id="operate-heading">Configure and look after it.</h2><ul class="guide-list">
         <li><a href="https://github.com/airencracken/imvault/blob/master/docs/configuration.md">Configuration</a><p>Storage, mail, authentication, and instance settings.</p></li>

@@ -17,6 +17,7 @@
   <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <script src="/assets/theme.js"></script>
+  <script defer src="/assets/connect.js"></script>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -31,20 +32,57 @@
       <div>
         <p class="eyebrow">Familyware. Friendware. Comfyware.</p>
         <h1 id="welcome">Software for<br><em>your people.</em></h1>
-        <p class="intro">Share photos, talk things over, swap music, keep up with each other, and read the news you chose. Open-source apps you can host for friends, family, and small communities.</p>
-        <div class="hero-links"><a class="button" href="#software">Explore the apps <span aria-hidden="true">&nbsp;→</span></a><a class="text-link" href="#about">Our approach</a></div>
+        <p class="intro">A photo album for family. A music club for friends. A morning paper you put together yourself. Six open-source apps you can host on your own server.</p>
+        <div class="hero-links"><a class="button" href="#start">Find your first app <span aria-hidden="true">&nbsp;→</span></a><a class="text-link" href="#software">All six apps</a><a class="text-link" href="#about">Our approach</a></div>
       </div>
       <img class="mascot" src="/assets/comfy-robot.webp" width="680" height="680" alt="Comfyware's little robot, tucked into an armchair in a green sweater, holding a warm cup of coffee" fetchpriority="high" decoding="async">
     </section>
+    <section id="start" class="guide" aria-labelledby="guide-title">
+      <div class="guide-heading">
+        <p class="eyebrow">Start small</p>
+        <h2 id="guide-title">What brings you here?</h2>
+      </div>
+      <fieldset class="paths">
+        <legend class="visually-hidden">Choose a way to use Comfyware</legend>
+        <input class="visually-hidden" type="radio" name="path" id="family" checked><label for="family">Family photos</label>
+        <input class="visually-hidden" type="radio" name="path" id="reading"><label for="reading">Daily reading</label>
+        <input class="visually-hidden" type="radio" name="path" id="club"><label for="club">A music club</label>
+        <div class="path family">
+          <div><h3>Sunday’s photos, ready for everyone.</h3>
+            <p>Start with <a href="/imvault/">Imvault</a>. Pick a day in Moments, review the highlights and send a private album link to the family.</p>
+            <p>Add <a href="/folkweave/">Folkweave</a> when you want a place to tell the stories behind the pictures.</p>
+            <a class="button" href="/imvault/docs/#demo">Try Imvault locally</a>
+          </div>
+          <a class="window" href="/assets/imvault-gallery.webp" aria-label="Enlarge the sample Imvault gallery"><img src="/assets/imvault-gallery.webp" alt="A sample gallery in Imvault" width="1120" height="900" loading="lazy"></a>
+        </div>
+        <div class="path reading">
+          <div><h3>Put together a morning paper.</h3>
+            <p>Start with <a href="/tidings/">Tidings</a>. Choose a collection, then open Link radar to see what your favorite publishers are reading.</p>
+            <p>Add <a href="/overlook/">Overlook</a> to see your reading list beside the day’s appointments.</p>
+            <a class="button" href="/tidings/docs/#demo">Try Tidings locally</a>
+          </div>
+          <a class="window" href="/assets/tidings-reader.webp" aria-label="Enlarge the sample Tidings reader"><img src="/assets/tidings-reader.webp" alt="A sample reading table in Tidings" width="1280" height="1000" loading="lazy"></a>
+        </div>
+        <div class="path club">
+          <div><h3>Pick a record for Friday night.</h3>
+            <p>Start with <a href="/songstead/">Songstead</a>. Send a song to the group and collect everyone’s picks in a playlist.</p>
+            <p>Add <a href="/witmoot/">Witmoot</a> to give each album a discussion you can return to.</p>
+            <a class="button" href="/songstead/docs/#demo">Try Songstead locally</a>
+          </div>
+          <a class="window" href="/assets/songstead-recent.webp" aria-label="Enlarge the sample Songstead recommendations"><img src="/assets/songstead-recent.webp" alt="Song recommendations on Songstead" width="1280" height="1218" loading="lazy"></a>
+        </div>
+      </fieldset>
+      <p class="guide-foot">Already running a few apps? <a href="#connect">Connect their menus</a></p>
+    </section>
     <section id="software" class="section" aria-labelledby="software-heading">
-      <div class="section-heading"><div><p class="eyebrow">The software</p><h2 id="software-heading">Photos, conversations, music, and more.</h2></div><p>Self-host the apps you want. Shared sign-in is optional.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">The software</p><h2 id="software-heading">Meet the six apps.</h2></div><p>Self-host the apps you want. Shared sign-in is optional.</p></div>
       <div class="project-grid">
         <article class="project" aria-labelledby="imvault-title">
           <div class="project-copy"><img class="project-mascot" data-mascot="imvault" src="/assets/imvault-keeper.webp" width="256" height="256" alt="Imvault’s smiling blue photo vault" loading="lazy" decoding="async">
             <div class="project-label"><h3 id="imvault-title">Imvault</h3><span class="project-kind">Photos &amp; clips</span></div>
             <p class="project-tagline">For the things you want to keep.</p>
-            <p>Self-hosted screenshot and photo sharing with ShareX support, shared albums, and tags.</p>
-            <p class="release-version">Current release: <a data-release="imvault" href="https://github.com/airencracken/imvault/releases/tag/v0.34.0">Imvault 0.34.0</a></p>
+            <p>Save screenshots with ShareX, turn a trip into a private album and share a slideshow by link.</p>
+            <p class="release-version">Current release: <a data-release="imvault" href="https://github.com/airencracken/imvault/releases/tag/v0.35.0">Imvault 0.35.0</a></p>
             <div class="project-links"><a href="/imvault/">Meet Imvault <span aria-hidden="true">→</span></a><a href="/imvault/docs/#demo">Try the local demo</a><a href="/imvault/docs/">Imvault docs</a><a data-container="imvault" href="https://github.com/airencracken/imvault/blob/master/docs/containers.md">Docker Compose</a></div>
           </div>
           <figure class="project-preview"><a href="/assets/imvault-gallery.webp" aria-label="View the full Imvault screenshot"><img src="/assets/imvault-gallery.webp" width="1120" height="900" alt="Imvault's recent feed, with fictional garden and coastal photos and sharing labels" loading="lazy" decoding="async"></a><figcaption>The recent feed, with fictional photos · <a href="/assets/imvault-gallery.webp">Full screenshot</a></figcaption></figure>
@@ -54,7 +92,7 @@
             <div class="project-label"><h3 id="witmoot-title">Witmoot</h3><span class="project-kind">Boards &amp; conversations</span></div>
             <p class="project-tagline">For the conversations that carry on.</p>
             <p>A bulletin board for plans, little updates, and good finds, where your people catch up in their own time.</p>
-            <p class="release-version">Current release: <a data-release="witmoot" href="https://github.com/airencracken/witmoot/releases/tag/v0.31.0">Witmoot 0.31.0</a></p>
+            <p class="release-version">Current release: <a data-release="witmoot" href="https://github.com/airencracken/witmoot/releases/tag/v0.32.0">Witmoot 0.32.0</a></p>
             <div class="project-links"><a href="/witmoot/">Meet Witmoot <span aria-hidden="true">→</span></a><a href="/witmoot/docs/#demo">Try the local demo</a><a href="/witmoot/docs/">Witmoot docs</a><a data-container="witmoot" href="https://github.com/airencracken/witmoot/blob/master/docs/containers.md">Docker Compose</a></div>
           </div>
           <figure class="project-preview"><a href="/assets/witmoot-board.webp" aria-label="View the full Witmoot screenshot"><img src="/assets/witmoot-board.webp" width="1280" height="1233" alt="Witmoot's board, with rooms for plans, projects, and conversation" loading="lazy" decoding="async"></a><figcaption>A board, with sample conversations · <a href="/assets/witmoot-board.webp">Full screenshot</a></figcaption></figure>
@@ -64,7 +102,7 @@
             <div class="project-label"><h3 id="songstead-title">Songstead</h3><span class="project-kind">Music recommendations</span></div>
             <p class="project-tagline">A gift, never an assignment.</p>
             <p>Share a song with everyone or send it to one friend. They listen when they have a moment.</p>
-            <p class="release-version">Current release: <a data-release="songstead" href="https://github.com/airencracken/songstead/releases/tag/v0.24.0">Songstead 0.24.0</a></p>
+            <p class="release-version">Current release: <a data-release="songstead" href="https://github.com/airencracken/songstead/releases/tag/v0.25.0">Songstead 0.25.0</a></p>
             <div class="project-links"><a href="/songstead/">Meet Songstead <span aria-hidden="true">→</span></a><a href="/songstead/docs/#demo">Try the local demo</a><a href="/songstead/docs/">Songstead docs</a><a data-container="songstead" href="https://github.com/airencracken/songstead/blob/master/docs/containers.md">Docker Compose</a></div>
           </div>
           <figure class="project-preview"><a href="/assets/songstead-recent.webp" aria-label="View the full Songstead screenshot"><img src="/assets/songstead-recent.webp" width="1280" height="1218" alt="Songstead Recent showing music recommendations shared by members" loading="lazy" decoding="async"></a><figcaption>Recent recommendations, with fictional music · <a href="/assets/songstead-recent.webp">Full screenshot</a></figcaption></figure>
@@ -74,7 +112,7 @@
             <div class="project-label"><h3 id="folkweave-title">Folkweave</h3><span class="project-kind">Private timeline</span></div>
             <p class="project-tagline">Everyone’s news, woven together.</p>
             <p>A private family social network you host yourself, with an invite-only timeline for posts, photos, and replies.</p>
-            <p class="release-version">Current release: <a data-release="folkweave" href="https://github.com/airencracken/folkweave/releases/tag/v0.18.0">Folkweave 0.18.0</a></p>
+            <p class="release-version">Current release: <a data-release="folkweave" href="https://github.com/airencracken/folkweave/releases/tag/v0.19.0">Folkweave 0.19.0</a></p>
             <div class="project-links"><a href="/folkweave/">Meet Folkweave <span aria-hidden="true">→</span></a><a href="/folkweave/docs/#demo">Try the local demo</a><a href="/folkweave/docs/">Folkweave docs</a><a data-container="folkweave" href="https://github.com/airencracken/folkweave/blob/master/docs/containers.md">Docker Compose</a></div>
           </div>
           <figure class="project-preview"><a href="/assets/folkweave-timeline.webp" aria-label="View the full Folkweave screenshot"><img data-screenshot="folkweave" src="/assets/folkweave-timeline.webp" width="1280" height="1000" alt="Folkweave’s private timeline with sample posts, photographs, and replies" loading="lazy" decoding="async"></a><figcaption>The timeline, with fictional posts and photos · <a href="/assets/folkweave-timeline.webp">Full screenshot</a></figcaption></figure>
@@ -83,8 +121,8 @@
           <div class="project-copy"><img class="project-mascot" data-mascot="tidings" src="/assets/tidings-town-crier.webp" width="256" height="270" alt="Tidings’ town crier holding a bell and a scroll" loading="lazy" decoding="async">
             <div class="project-label"><h3 id="tidings-title">Tidings</h3><span class="project-kind">RSS and Atom reader</span></div>
             <p class="project-tagline">The news you chose, at your own pace.</p>
-            <p>Discover and follow RSS and Atom feeds about the things you care about. A household can share sources while each person keeps their own place.</p>
-            <p class="release-version">Current release: <a data-release="tidings" href="https://github.com/airencracken/tidings/releases/tag/v0.22.0">Tidings 0.22.0</a></p>
+            <p>Find RSS and Atom feeds through the stories you already read. Compare headlines and keep your own place in a shared newsstand.</p>
+            <p class="release-version">Current release: <a data-release="tidings" href="https://github.com/airencracken/tidings/releases/tag/v0.23.0">Tidings 0.23.0</a></p>
             <div class="project-links"><a href="/tidings/">Meet Tidings <span aria-hidden="true">→</span></a><a href="/tidings/docs/#demo">Try the local demo</a><a href="/tidings/docs/">Tidings docs</a><a data-container="tidings" href="https://github.com/airencracken/tidings/blob/master/docs/containers.md">Docker Compose</a></div>
           </div>
           <figure class="project-preview"><a href="/assets/tidings-reader.webp" aria-label="View the full Tidings screenshot"><img data-screenshot="tidings" src="/assets/tidings-reader.webp" width="1280" height="1000" alt="Tidings’ reading table with stories, sources, and personal reading controls" loading="lazy" decoding="async"></a><figcaption>The reading table, with fictional stories · <a href="/assets/tidings-reader.webp">Full screenshot</a></figcaption></figure>
@@ -92,24 +130,43 @@
         <article class="project" aria-labelledby="overlook-title">
           <div class="project-copy"><img class="project-mascot" data-mascot="overlook" src="/assets/overlook-lookout.webp" width="256" height="256" alt="Overlook’s smiling fire lookout tower" loading="lazy" decoding="async">
             <div class="project-label"><h3 id="overlook-title">Overlook</h3><span class="project-kind">Personal start page</span></div>
-            <p class="project-tagline">A start page for the things you check throughout the day.</p>
-            <p>Arrange your own dashboard with links, clocks, weather, feeds, and task lists.</p>
-            <p class="release-version">Current release <a data-release="overlook" href="https://github.com/airencracken/overlook/releases/tag/v0.8.0">Overlook 0.8.0</a></p>
+            <p class="project-tagline">A home for your daily routine.</p>
+            <p>See tasks, dates, photos and stories together. Search your pages and add a thought before it slips away.</p>
+            <p class="release-version">Current release: <a data-release="overlook" href="https://github.com/airencracken/overlook/releases/tag/v0.9.0">Overlook 0.9.0</a></p>
             <div class="project-links"><a href="/overlook/">Meet Overlook <span aria-hidden="true">→</span></a><a href="/overlook/docs/#local-preview">Try it locally</a><a href="/overlook/docs/">Overlook docs</a></div>
           </div>
           <figure class="project-preview"><a href="/assets/overlook-dashboard.webp" aria-label="View the full Overlook screenshot"><img data-screenshot="overlook" src="/assets/overlook-dashboard.webp" width="1280" height="1000" alt="An Overlook dashboard with quick links, world clocks, a weekend checklist, and notes" loading="lazy" decoding="async"></a><figcaption>The dashboard, with sample widgets · <a href="/assets/overlook-dashboard.webp">Full screenshot</a></figcaption></figure>
         </article>
       </div>
     </section>
+    <section id="connect" class="section" aria-labelledby="connect-title">
+      <div class="section-heading"><div><p class="eyebrow">Better together</p><h2 id="connect-title">One menu for your apps.</h2></div></div>
+      <div class="connect-layout">
+        <div class="connect-copy">
+          <p>Keep separate accounts or use <a href="/comfysso/">shared sign-in</a>. The Apps menu works either way.</p>
+          <p>Open Jump to with <kbd>Ctrl K</kbd> or <kbd>Cmd K</kbd>. Type <kbd>@</kbd> to open shortcuts across your apps, or enter a search and choose where to send it.</p>
+          <p>Give each app the same JSON list in its Apps setting. For example, set <code>TIDINGS_APPS</code> and <code>IMVAULT_APPS</code> to the list on a server running both.</p>
+          <p><a href="https://github.com/airencracken/tidings/blob/master/docs/suite.md">Read the connection guide</a></p>
+        </div>
+        <div class="builder" hidden>
+          <h3>Build your menu</h3>
+          <p>Check the apps you run and enter their web addresses. These stay in this tab.</p>
+          <div id="app-fields"></div>
+          <label class="settings-label" for="menu-list">Apps setting</label>
+          <textarea id="menu-list" readonly rows="4" spellcheck="false"></textarea>
+          <div class="builder-actions"><button type="button" id="copy-menu" class="button">Copy JSON</button><span role="status" id="menu-status"></span></div>
+        </div>
+      </div>
+    </section>
     <section id="updates" class="section" aria-labelledby="updates-heading">
       <div class="section-heading"><h2 id="updates-heading">What’s new</h2></div>
       <ul class="release-updates">
-        <li><a href="/imvault/#latest">Imvault</a> lets people ask to join and puts every share link you made on one page.</li>
-        <li><a href="/witmoot/#latest">Witmoot</a> lets people ask to join, with an owner approving each request.</li>
-        <li><a href="/songstead/#latest">Songstead</a> adds a Requests mode, so owners approve each new member.</li>
-        <li><a href="/folkweave/#latest">Folkweave</a> lets people without an invitation ask to join.</li>
-        <li><a href="/tidings/#latest">Tidings</a> shares stories by link and lets people ask to join.</li>
-        <li><a href="/overlook/#latest">Overlook</a> lets people ask for an account and counts visitors separately behind a proxy.</li>
+        <li><a href="/imvault/#latest">Imvault</a> picks highlights from an outing and builds a private album.</li>
+        <li><a href="/witmoot/#latest">Witmoot</a> puts unread discussions, mentions and SSH board snapshots within reach.</li>
+        <li><a href="/songstead/#latest">Songstead</a> lets you search for a song from a connected app.</li>
+        <li><a href="/folkweave/#latest">Folkweave</a> makes it easier to catch up and find open invitations.</li>
+        <li><a href="/tidings/#latest">Tidings</a> finds articles and new sources through the links in your feeds.</li>
+        <li><a href="/overlook/#latest">Overlook</a> brings tasks, calendars and reading together in Day view.</li>
       </ul>
     </section>
     <section id="about" class="section" aria-labelledby="about-heading">
@@ -130,8 +187,8 @@
     <section class="section workshop" aria-labelledby="workshop-heading">
       <div><p class="eyebrow">Around the workshop</p><h2 id="workshop-heading">A few useful tools, too.</h2></div>
       <div class="workshop-links">
-        <div><h3><a href="/comfysso/">ComfySSO</a></h3><p>One optional sign-in for the Comfyware apps you host.</p><p class="release-version">Current release <a data-release="comfysso" href="https://github.com/airencracken/comfysso/releases/tag/v0.1.3">ComfySSO 0.1.3</a></p><p><a href="https://github.com/airencracken/comfysso/blob/master/docs/deployment.md">Hosting guide</a></p></div>
-        <div><h3><a href="/comfylib/">Comfylib</a></h3><p>The shared Go library for setup, accounts, security, and backups.</p><p class="release-version">Used by the current apps: <a data-release="comfylib" href="https://github.com/airencracken/comfylib/releases/tag/v0.18.0">Comfylib 0.18.0</a></p><p><a href="/comfylib/">Explore the library</a> · <a href="https://github.com/airencracken/comfylib">Source and documentation</a></p></div>
+        <div><h3><a href="/comfysso/">ComfySSO</a></h3><p>One optional sign-in for the Comfyware apps you host.</p><p class="release-version">Current release <a data-release="comfysso" href="https://github.com/airencracken/comfysso/releases/tag/v0.2.0">ComfySSO 0.2.0</a></p><p><a href="https://github.com/airencracken/comfysso/blob/master/docs/deployment.md">Hosting guide</a></p></div>
+        <div><h3><a href="/comfylib/">Comfylib</a></h3><p>The shared Go library for setup, accounts, security, and backups.</p><p class="release-version">Used by the current apps: <a data-release="comfylib" href="https://github.com/airencracken/comfylib/releases/tag/v0.19.0">Comfylib 0.19.0</a></p><p><a href="/comfylib/">Explore the library</a> · <a href="https://github.com/airencracken/comfylib">Source and documentation</a></p></div>
         <div><h3><a href="https://github.com/airencracken/comfyware#add-the-overlay">The Comfyware Gentoo overlay <span aria-hidden="true">↗</span></a></h3><p>Install Comfyware with Portage, services included.</p></div>
         <p class="workshop-note">Also on the workbench: <a href="https://github.com/airencracken/arise">Arise</a>, experimental Gentoo package tooling in Go. <a href="https://github.com/airencracken/arise/releases/latest">Latest Arise release</a></p>
       </div>

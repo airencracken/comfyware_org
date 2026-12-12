@@ -1,10 +1,10 @@
 {
-  "imvault": "0.34.0",
-  "witmoot": "0.31.0",
-  "songstead": "0.24.0",
-  "comfylib": "0.18.0",
-  "folkweave": "0.18.0",
-  "tidings": "0.22.0",
-  "overlook": "0.8.0",
-  "comfysso": "0.1.3"
+  "imvault": "0.35.0",
+  "witmoot": "0.32.0",
+  "songstead": "0.25.0",
+  "comfylib": "0.19.0",
+  "folkweave": "0.19.0",
+  "tidings": "0.23.0",
+  "overlook": "0.9.0",
+  "comfysso": "0.2.0"
 }

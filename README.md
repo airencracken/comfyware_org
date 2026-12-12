@@ -3,8 +3,8 @@
 The website for **comfyware.org**, home of Imvault, Witmoot, Songstead,
 Folkweave, Tidings, Overlook, ComfySSO, Comfylib, and the Comfyware principles.
 
-It is plain HTML and CSS in `site/`, with local images, system fonts and a small
-optional theme script. There is no build step.
+It is plain HTML and CSS in `site/`, with local images, system fonts and optional
+scripts for theme selection and building a shared Apps menu. There is no build step.
 
 ## Preview
 

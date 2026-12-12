@@ -11,7 +11,7 @@ import shutil
 import tempfile
 import unittest
 
-from test_content import ROUTES, SITE
+from test_content import ROUTES, SITE, release_versions
 
 FACTS_FILE = Path(__file__).with_name("facts.json")
 APPS = ("imvault", "witmoot", "songstead", "folkweave", "tidings")
@@ -143,6 +143,10 @@ def demo_errors(page, app, facts):
         return [f"{app}: #demo must link the README's demo section"]
     if f"Go {facts['go']}" not in text_of(items[0]):
         return [f"{app}: #demo must state the Go requirement"]
+    command = (f"git clone --depth 1 --branch v{release_versions()[app]} "
+               f"https://github.com/airencracken/{app}.git && make -C {app} demo")
+    if [text_of(c) for c in items[0]["children"] if c["tag"] == "pre"] != [command]:
+        return [f"{app}: #demo must use the published release and run only after a successful clone"]
     return []
 
 
@@ -231,6 +235,8 @@ class FactTests(unittest.TestCase):
             ("comfylib/index.html", "Go 1.26.12", "Go 1.26", "Go requirement"),
             ("imvault/index.html", '<span aria-hidden="true">←</span> All our software', "All our software", "hidden ← arrow"),
             ("comfylib/index.html", "</span> All our software", "</span> Back to Comfyware", "Back link text"),
+            ("imvault/docs/index.html", "--branch v", "--branch stale-v", "published release"),
+            ("songstead/docs/index.html", "songstead.git &amp;&amp;", "songstead.git", "successful clone"),
             ("tidings/docs/index.html", 'id="demo"', 'id="try"', "#demo item"),
             ("tidings/docs/index.html", "tidings#try-the-demo", "tidings#readme", "README's demo section"),
             ("index.html", "In Imvault, Witmoot, Songstead, Folkweave, and Tidings, owners", "In Imvault, owners", "Principle 06"),

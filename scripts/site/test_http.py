@@ -85,7 +85,7 @@ class HTTPContractTests(unittest.TestCase):
                 self.assertEqual(headers["cache-control"], "no-cache")
 
     def test_assets_and_content_types(self):
-        assets = {"/assets/site.css": "text/css", "/assets/theme.js": "text/javascript", "/assets/mark.svg": "image/svg+xml", "/assets/comfy-robot.png": "image/png",
+        assets = {"/assets/site.css": "text/css", "/assets/theme.js": "text/javascript", "/assets/connect.js": "text/javascript", "/assets/mark.svg": "image/svg+xml", "/assets/comfy-robot.png": "image/png",
                   "/assets/comfy-robot.webp": "image/webp",
                   "/assets/folkweave-loom.webp": "image/webp", "/assets/folkweave-loom.png": "image/png",
                   "/assets/tidings-town-crier.webp": "image/webp", "/assets/tidings-town-crier.png": "image/png",

@@ -11,7 +11,7 @@ PLAYWRIGHT_INSTALL_ARGS ?=
 # Pass command-line overrides through to the browser test runner.
 export CHROMIUM SITE_URL
 
-.PHONY: help preview serve setup deps browser-install check test test-content test-http test-browser test-deploy screenshots check-config deploy
+.PHONY: help preview serve setup deps browser-install check test test-content test-http test-browser test-deploy screenshots check-config check-releases deploy
 
 help:
 	@printf '%s\n' \
@@ -21,6 +21,7 @@ help:
 	  '  make setup           Install test packages and Chromium' \
 	  '  make check           Run all content, HTTP, browser, and config checks' \
 	  '  make test-content    Validate pages, links, metadata, and assets' \
+	  '  make check-releases  Compare the site with public GitHub releases' \
 	  '  make test-http       Test the production Caddy site block' \
 	  '  make test-browser    Check layouts, accessibility, and navigation' \
 	  '  make screenshots     Run browser checks and save desktop/mobile screenshots' \
@@ -64,6 +65,10 @@ test-content:
 	python3 scripts/site/test_project_cards.py
 	python3 scripts/site/test_demo_assets.py
 	python3 scripts/site/test_facts.py
+	python3 scripts/site/test_releases.py
+
+check-releases: test-content
+	python3 scripts/site/check_releases.py
 
 test-http:
 	python3 scripts/site/test_http.py

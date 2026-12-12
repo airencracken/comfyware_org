@@ -20,6 +20,72 @@ let browser;
 let checks = 0;
 function check(condition, message) { assert.ok(condition, message); checks++; }
 
+async function checkMenu(browser, base) {
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  const external = [];
+  await page.route('**/*', route => {
+    if (new URL(route.request().url()).origin === new URL(base).origin) return route.continue();
+    external.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto(base);
+  await page.getByRole('link', {name: 'Connect their menus'}).click();
+  const list = page.locator('#menu-list');
+  const copy = page.locator('#copy-menu');
+  const photo = page.getByLabel('Imvault address');
+  const reader = page.getByLabel('Tidings address');
+  await reader.fill('https://read.example.org/news');
+  for (const bad of ['data:text/plain,no', 'javascript:void(0)', 'https:///bad', 'https://@bad', 'https://user:p@bad',
+    'https://bad/#', 'https://bad/?token=q', 'https://bad:0', 'https://bad:70000', 'https://bad/%xx', 'https://bad/a b',
+    'https://read.example.org/news/', 'https://bad\\host']) {
+    await photo.fill(bad);
+    check(await copy.isDisabled() && !await list.inputValue() && await photo.getAttribute('aria-invalid') === 'true',
+      'Invalid address clears the entire menu: ' + bad);
+  }
+  await photo.fill('http://[::1]:8080/photos');
+  const good = await list.inputValue();
+  assert.deepEqual(JSON.parse(good), [
+    { id: 'imvault', url: 'http://[::1]:8080/photos' },
+    { id: 'tidings', url: 'https://read.example.org/news' }
+  ]);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: {
+    writeText: async text => { window.copied = text; }
+  }, configurable: true }));
+  await copy.click();
+  assert.equal(await page.evaluate(() => window.copied), good);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await copy.click();
+  check(await list.evaluate(el => document.activeElement === el && el.selectionStart === 0 && el.selectionEnd === el.value.length),
+    'Clipboard fallback selects the full menu');
+  const ids = ['imvault', 'folkweave', 'tidings', 'overlook', 'songstead', 'witmoot'];
+  const states = await page.evaluate(() => {
+    const boxes = [...document.querySelectorAll('#app-fields input[type=checkbox]')];
+    const addresses = [...document.querySelectorAll('#app-fields input[type=url]')];
+    const result = document.querySelector('#menu-list');
+    const copy = document.querySelector('#copy-menu');
+    addresses.forEach(el => { el.value = ''; });
+    const states = Array.from({ length: 1 << boxes.length }, (_, mask) => {
+      boxes.forEach((el, i) => { el.checked = Boolean(mask & (1 << i)); });
+      boxes[0].dispatchEvent(new Event('input', { bubbles: true }));
+      return { value: result.value, disabled: copy.disabled };
+    });
+    addresses.forEach(el => { el.value = el.placeholder + '/' + 'a'.repeat(1400); });
+    addresses[0].dispatchEvent(new Event('input', { bubbles: true }));
+    if (result.value || !copy.disabled) throw Error('Oversize menu was accepted');
+    return states;
+  });
+  assert.equal(states.length, 64);
+  states.forEach(({value, disabled}, mask) => {
+    const apps = ids.filter((id, i) => mask & (1 << i));
+    assert.equal(disabled, apps.length < 2);
+    if (disabled) assert.equal(value, '');
+    else assert.deepEqual(JSON.parse(value), apps.map(id => ({id, url: 'https://' + id + '.example.org/'})));
+  });
+  assert.deepEqual(external, []);
+  check(await page.evaluate(() => !JSON.stringify([localStorage, sessionStorage]).includes('example.org')), 'No stored addresses');
+  await page.close();
+}
+
 try {
   for (const url of ['http://example.org', 'http://127.0.0.1.example.org', 'https://127.0.0.1', 'file:///tmp/demo', 'http://user:password@127.0.0.1']) {
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('./capture-imvault.mjs', import.meta.url)), url], { timeout: 5000 });
@@ -87,6 +153,7 @@ server.serve_forever()
     check(result.corner === 0 && result.center > 0, `${app}: transparent margin and visible mascot`);
   }
   await assetPage.close();
+  await checkMenu(browser, base);
   if (screenshotDir) await mkdir(screenshotDir, { recursive: true });
   for (const colorScheme of ['light', 'dark']) {
     for (const width of [320, 390, 768, 1440]) {
@@ -150,7 +217,7 @@ server.serve_forever()
             && cards.slice(3).every(card => Math.abs(card.top - cards[3].top) < 1), 'Six equal app cards fill two rows on desktop');
         }
         if (route === '/' || route === '/songstead/') {
-          const screenshot = await page.locator('img[src="/assets/songstead-recent.webp"]').evaluate(image => {
+          const screenshot = await page.locator((route === '/' ? '#software ' : '') + 'img[src="/assets/songstead-recent.webp"]').evaluate(image => {
             const box = image.getBoundingClientRect();
             return { width: box.width, height: box.height, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight };
           });
@@ -184,6 +251,13 @@ server.serve_forever()
   check(await page.locator('.skip-link').evaluate(el => el === document.activeElement), 'Skip link is first keyboard stop');
   await page.keyboard.press('Enter');
   check(await page.locator('main').evaluate(el => el === document.activeElement), 'Skip link focuses main content');
+  check(await page.locator('.builder').isHidden(), 'No inactive menu controls without JavaScript');
+  await page.locator('#family').focus();
+  for (const app of ['imvault', 'tidings', 'songstead']) {
+    const demo = page.locator('.path:visible .button');
+    check(await demo.getAttribute('href') === '/' + app + '/docs/#demo', app + ' guide works with the keyboard');
+    await page.keyboard.press('ArrowRight');
+  }
   const question = page.getByText('Can I sign up for an account here?', { exact: true });
   await question.focus();
   await page.keyboard.press('Enter');
