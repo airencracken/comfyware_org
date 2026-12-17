@@ -47,10 +47,10 @@ class DemoAssetTests(unittest.TestCase):
             self.assertIn(phrase,brief)
         css=(ROOT/'site/assets/site.css').read_text()
         tokens=dict(re.findall(r'--([\w-]+): light-dark\((#[0-9a-f]{6}),',css))
-        colours=re.findall(r'^  - ([\w-]+) `(#[0-9a-f]{6})`$',brief,re.MULTILINE)
-        self.assertGreaterEqual(len(colours),4)
-        for name,value in colours:
-            with self.subTest(colour=name):
-                self.assertEqual(tokens.get(name),value,'brief colour must match the light site token')
+        colors=re.findall(r'^  - ([\w-]+) `(#[0-9a-f]{6})`$',brief,re.MULTILINE)
+        self.assertGreaterEqual(len(colors),4)
+        for name,value in colors:
+            with self.subTest(color=name):
+                self.assertEqual(tokens.get(name),value,'brief color must match the light site token')
 
 if __name__=='__main__':unittest.main()

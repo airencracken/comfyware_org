@@ -11,7 +11,7 @@ existing images just to match it.
   small smile. No eyebrows, blush or extra limbs unless the object needs them.
 - **One outline weight.** A single dark outline in `ink`, about 2.5% of the
   canvas width (6 px on a 256 px image). Inner lines are thinner or absent.
-- **The site palette.** Large flat areas in these colours, with at most one
+- **The site palette.** Large flat areas in these colors, with at most one
   app accent (Imvault blue, Songstead gold) and gentle shading:
   - ink `#273c32`
   - green `#355746`
@@ -40,7 +40,7 @@ without an antenna, simple feet and joints, open oval eyes, and a small smile.
   `ef931f9c27acf8bcd50a2d1851c1365e3e4a8f86`. The prior version and edit prompt
   remain in Git history.
 - The first concept borrowed the face and outline of Imvault's keeper and the
-  colours of Witmoot's Moot Knight. The concept image is in
+  colors of Witmoot's Moot Knight. The concept image is in
   `design/mascot-options/robot.png`.
 - The final edit removed the antenna and simplified the sweater, joints and
   shading.

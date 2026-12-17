@@ -172,7 +172,7 @@ PNG versions of Imvault and Witmoot remain available for social preview cards
   This replaces only the demo member's sample GIF and captures the real Recent
   page. The script refuses remote URLs and blocks external requests. Convert
   the result using the lossless command below.
-- `assets/witmoot-board.webp`: lossless WebP of the 256-colour `assets/witmoot-board.png`,
+- `assets/witmoot-board.webp`: lossless WebP of the 256-color `assets/witmoot-board.png`,
   made with `magick assets/witmoot-board.png -strip -define webp:lossless=true -define webp:method=6`.
   It is smaller than the PNG; `test_demo_assets.py` checks that every WebP stays smaller than its PNG twin.
 
