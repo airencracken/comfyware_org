@@ -29,6 +29,16 @@
       "file": "coastal-cover.png",
       "source": "coastal-walk.jpg",
       "operation": "Resize within 640 x 640, strip metadata and encode PNG for Songstead cached artwork."
+    },
+    {
+      "operation": "Crop a close-up of the original, resize to 1000 pixels wide, strip metadata and encode JPEG for the Imvault screenshot.",
+      "file": "garden-detail.jpg",
+      "source": "originals/garden-table.png"
+    },
+    {
+      "operation": "Crop a close-up of the original, resize to 1000 pixels wide, strip metadata and encode JPEG for the Imvault screenshot.",
+      "file": "coastal-grass.jpg",
+      "source": "originals/coastal-walk.png"
     }
   ]
 }

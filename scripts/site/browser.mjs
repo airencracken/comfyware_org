@@ -213,17 +213,17 @@ server.serve_forever()
             return { top: box.top, width: box.width };
           }));
           check(cards.length === 6 && cards.every(card => Math.abs(card.width - cards[0].width) < 1)
-            && cards.slice(0, 3).every(card => Math.abs(card.top - cards[0].top) < 1)
-            && cards.slice(3).every(card => Math.abs(card.top - cards[3].top) < 1), 'Six equal app cards fill two rows on desktop');
+            && cards.every((card, i) => Math.abs(card.top - cards[i - i % 2].top) < 1)
+            && cards[2].top > cards[0].top + 1 && cards[4].top > cards[2].top + 1, 'Six equal app cards fill three rows of two on desktop');
         }
         if (route === '/' || route === '/songstead/') {
           const screenshot = await page.locator((route === '/' ? '#software ' : '') + 'img[src="/assets/songstead-recent.webp"]').evaluate(image => {
             const box = image.getBoundingClientRect();
             return { width: box.width, height: box.height, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight };
           });
-          check(screenshot.width > 0 && screenshot.naturalWidth === 1280 && screenshot.naturalHeight === 1218, `${route}: real Songstead screenshot at ${width}px`);
+          check(screenshot.width > 0 && screenshot.naturalWidth === 1280 && screenshot.naturalHeight === 1185, `${route}: real Songstead screenshot at ${width}px`);
           if (route === '/songstead/') {
-            check(Math.abs(screenshot.width / screenshot.height - 1280 / 1218) < 0.01, `Songstead screenshot preserves its full aspect ratio at ${width}px`);
+            check(Math.abs(screenshot.width / screenshot.height - 1280 / 1185) < 0.01, `Songstead screenshot preserves its full aspect ratio at ${width}px`);
             check(await page.getByRole('link', { name: 'View the full Songstead screenshot' }).getAttribute('href') === '/assets/songstead-recent.webp', 'Full screenshot link');
           }
         }

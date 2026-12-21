@@ -24,7 +24,7 @@ class DemoAssetTests(unittest.TestCase):
             self.assertTrue((ASSETS/entry['file']).is_file())
 
     def test_actual_screenshots_and_public_image_budgets(self):
-        for name,dimensions in [('imvault-gallery',(1120,900)),('songstead-recent',(1280,1218)),('folkweave-timeline',(1280,1000)),('tidings-reader',(1280,1000)),('witmoot-board',(1280,1233))]:
+        for name,dimensions in [('imvault-gallery',(1120,900)),('songstead-recent',(1280,1185)),('folkweave-timeline',(1280,1000)),('tidings-reader',(1280,1000)),('witmoot-board',(1280,1233))]:
             self.assertEqual(image_size(ROOT/'design/screenshots'/f'{name}.png'),dimensions)
             path=ROOT/'site/assets'/f'{name}.webp'
             self.assertEqual(image_size(path),dimensions)

@@ -22,7 +22,7 @@ try {
   await login('demo');
   await page.evaluate(async () => {
     const token = document.querySelector('meta[name="csrf-token"]').content;
-    const created = await fetch('/settings/api-keys', { method: 'POST', headers: { 'HX-Request': 'true' }, body: new URLSearchParams({ csrf_token: token, name: 'disposable screenshot cleanup' }) });
+    const created = await fetch('/settings/api-keys', { method: 'POST', headers: { 'HX-Request': 'true' }, body: new URLSearchParams([['csrf_token', token], ['name', 'disposable screenshot cleanup'], ['current_password', 'demo-password'], ...['read', 'upload', 'write'].map(scope => ['scopes', scope])]) });
     if (!created.ok) throw new Error('Could not prepare demo cleanup');
     const key = (await created.text()).match(/value="(imv_[A-Za-z0-9]*_[A-Za-z0-9]*)"/)[1];
     const headers = { Authorization: `Bearer ${key}` };
@@ -33,11 +33,12 @@ try {
       if (!removed.ok) throw new Error('Could not remove disposable admin fixture');
     }
   });
+  const owner = await page.context().cookies();
   await login('freya');
-  const samples = await Promise.all(['garden-table.jpg', 'coastal-walk.jpg'].map(async name => ({ name, bytes: [...await readFile(new URL('../../design/demo-assets/' + name, import.meta.url))] })));
+  const samples = await Promise.all(['garden-detail.jpg', 'coastal-grass.jpg', 'evening-path.png', 'garden-table.jpg', 'coastal-walk.jpg'].map(async name => ({ name, type: name.endsWith('.png') ? 'image/png' : 'image/jpeg', bytes: [...await readFile(new URL('../../design/demo-assets/' + name, import.meta.url))] })));
   await page.evaluate(async samples => {
     const token = document.querySelector('meta[name="csrf-token"]').content;
-    const keyResponse = await fetch('/settings/api-keys', { method: 'POST', headers: { 'HX-Request': 'true' }, body: new URLSearchParams({ csrf_token: token, name: 'local screenshot fixture' }) });
+    const keyResponse = await fetch('/settings/api-keys', { method: 'POST', headers: { 'HX-Request': 'true' }, body: new URLSearchParams([['csrf_token', token], ['name', 'local screenshot fixture'], ['current_password', 'demo-password'], ...['read', 'upload', 'write'].map(scope => ['scopes', scope])]) });
     if (!keyResponse.ok) throw new Error('Could not create demo key');
     const key = (await keyResponse.text()).match(/value="(imv_[A-Za-z0-9]*_[A-Za-z0-9]*)"/)[1];
     const headers = { Authorization: `Bearer ${key}` };
@@ -49,13 +50,15 @@ try {
     }
     for (const sample of samples) {
       const body = new FormData();
-      body.append('files', new Blob([new Uint8Array(sample.bytes)], { type: 'image/jpeg' }), sample.name);
+      body.append('files', new Blob([new Uint8Array(sample.bytes)], { type: sample.type }), sample.name);
       body.append('visibility', 'members');
       const uploaded = await fetch('/api/v1/upload', { method: 'POST', headers, body });
       if (!uploaded.ok) throw new Error('Could not upload demo photo');
     }
   }, samples);
-  await login('demo');
+  // Return to the owner's own session: signing in again could meet the sign-in limit.
+  await page.context().clearCookies();
+  await page.context().addCookies(owner);
   await page.goto(new URL('/recent', base).href);
   await page.locator('.grid .card').first().waitFor();
   await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(image => image.decode())); });

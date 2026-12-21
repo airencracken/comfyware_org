@@ -52,7 +52,7 @@ class SongsteadTests(unittest.TestCase):
             # The home guide and the project card both use the original screenshot.
             self.assertEqual(len(screenshots), 2 if path == 'index.html' else 1)
             for image in screenshots:
-                self.assertEqual((image['width'], image['height']), ('1280', '1218'))
+                self.assertEqual((image['width'], image['height']), ('1280', '1185'))
                 self.assertIn('recommendations', image['alt'])
         self.assertIn('fictional music, local sample artwork and demo accounts', (SITE / 'songstead/index.html').read_text())
 
@@ -66,7 +66,7 @@ class SongsteadTests(unittest.TestCase):
 
     def test_malformed_metadata_dimensions_and_injected_content_are_rejected(self):
         for old, new in [('https://comfyware.org/songstead/', 'https://example.org/songstead/'),
-                         ('<body', '<body onload="alert(1)"'), ('height="1218"', 'height="480"')]:
+                         ('<body', '<body onload="alert(1)"'), ('height="1185"', 'height="480"')]:
             with self.subTest(old=old), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory) / 'site'
                 shutil.copytree(SITE, root)

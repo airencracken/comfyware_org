@@ -28,6 +28,8 @@ try {
     await page.locator('#photos').setInputFiles(await Promise.all(names.map(async name => ({ name, mimeType: 'image/jpeg', buffer: await readFile(new URL('../../design/demo-assets/' + name, import.meta.url)) }))));
     await page.getByRole('button', { name: 'Share', exact: true }).click();
     await page.locator('#feed .post').first().getByText('A slow afternoon by the garden, and a walk down to the sea. A few photographs to keep.', { exact: true }).waitFor();
+    // Show the posts rather than the form that made one.
+    await page.getByRole('heading', { name: 'From your people', exact: true }).evaluate(heading => window.scrollTo(0, heading.getBoundingClientRect().top + scrollY - 24));
   }
   await page.evaluate(async () => {
     await document.fonts.ready;

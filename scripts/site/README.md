@@ -259,8 +259,8 @@ with intrinsic dimensions checked against the HTML. No new artwork is generated.
 ## Fictional demonstration media and refreshed captures
 
 The Imvault and Songstead screenshots use the current applications, local demo
-accounts and original fictional media. Imvault shows two natural photos rather
-than synthetic gradient fixtures. Songstead uses an illustrated album sleeve and
+accounts and original fictional media. Imvault shows two natural photos, a
+close-up of each and an illustration rather than synthetic gradient fixtures. Songstead uses an illustrated album sleeve and
 two photographic covers, with one intentional missing-artwork fallback. Source
 items and listening notes are fictional. The browser never contacts a provider.
 
