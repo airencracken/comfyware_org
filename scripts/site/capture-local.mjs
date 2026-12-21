@@ -23,13 +23,15 @@ try {
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await page.waitForURL(url => url.pathname !== '/login');
   if (app === 'folkweave') {
+    await page.locator('.composer-box > summary').click();
     await page.locator('#post-body').fill('A slow afternoon by the garden, and a walk down to the sea. A few photographs to keep.');
     const names = ['garden-table.jpg', 'coastal-walk.jpg'];
     await page.locator('#photos').setInputFiles(await Promise.all(names.map(async name => ({ name, mimeType: 'image/jpeg', buffer: await readFile(new URL('../../design/demo-assets/' + name, import.meta.url)) }))));
     await page.getByRole('button', { name: 'Share', exact: true }).click();
     await page.locator('#feed .post').first().getByText('A slow afternoon by the garden, and a walk down to the sea. A few photographs to keep.', { exact: true }).waitFor();
-    // Show the posts rather than the form that made one.
-    await page.getByRole('heading', { name: 'From your people', exact: true }).evaluate(heading => window.scrollTo(0, heading.getBoundingClientRect().top + scrollY - 24));
+    // The form folds away again, so the page shows whole from the top.
+    await page.locator('.composer-box:not([open])').waitFor();
+    await page.evaluate(() => window.scrollTo(0, 0));
   }
   await page.evaluate(async () => {
     await document.fonts.ready;
