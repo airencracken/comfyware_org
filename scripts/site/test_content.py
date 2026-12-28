@@ -276,7 +276,7 @@ def initial_app_errors(doc, route):
 def project_screenshot_errors(doc, apps):
     errors = []
     filenames = {"folkweave": "folkweave-timeline.webp", "tidings": "tidings-reader.webp",
-                 "overlook": "overlook-dashboard.webp"}
+                 "overlook": "overlook-sunday-paper.webp"}
     for app in apps:
         images = [attrs for attrs in doc.tags["img"] if attrs.get("data-screenshot") == app]
         if len(images) != 1:
@@ -572,7 +572,7 @@ class SiteContractTests(unittest.TestCase):
             "assets/comfy-robot.webp", "assets/favicon-64.png", "assets/apple-touch-icon.png", "assets/imvault-gallery.webp",
             "assets/witmoot-board.webp", "assets/imvault-gallery.png", "assets/witmoot-board.png", "assets/songstead-jukebox.png", "assets/songstead-recent.webp", "robots.txt", "sitemap.xml",
             "assets/folkweave-timeline.webp", "assets/tidings-reader.webp",
-            "assets/folkweave-loom.png", "assets/folkweave-loom.webp", "assets/tidings-town-crier.png", "assets/tidings-town-crier.webp", "assets/overlook-lookout.png", "assets/overlook-lookout.webp", "assets/overlook-dashboard.webp",
+            "assets/folkweave-loom.png", "assets/folkweave-loom.webp", "assets/tidings-town-crier.png", "assets/tidings-town-crier.webp", "assets/overlook-lookout.png", "assets/overlook-lookout.webp", "assets/overlook-sunday-paper.webp",
             "assets/imvault-keeper.webp", "assets/witmoot-knight.webp", "assets/songstead-jukebox.webp",
         })
 
