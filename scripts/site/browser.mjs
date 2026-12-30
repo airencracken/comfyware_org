@@ -338,7 +338,7 @@ server.serve_forever()
   check(new URL(page.url()).pathname === '/overlook/docs/' && new URL(page.url()).hash === '#local-preview', 'Overlook local preview is linked from home');
   await page.getByRole('link', { name: 'Back to Overlook', exact: true }).click();
   check(new URL(page.url()).pathname === '/overlook/', 'Overlook documentation links back to the product page');
-  check(await page.getByRole('link', { name: 'View the full screenshot', exact: true }).getAttribute('href') === '/assets/overlook-sunday-paper.webp', 'Overlook preview links to the complete screenshot');
+  check(await page.getByRole('link', { name: 'View the full screenshot', exact: true }).getAttribute('href') === '/assets/overlook-home.webp', 'Overlook preview links to the complete screenshot');
   await page.getByRole('link', { name: 'Get started with Overlook', exact: true }).click();
   check(new URL(page.url()).pathname === '/overlook/docs/' && new URL(page.url()).hash === '#install', 'Overlook primary action opens installation instructions');
   for (const app of Object.keys(mascots)) {

@@ -267,16 +267,20 @@ def initial_app_errors(doc, route):
         return []
     text = " ".join(doc.main_text)
     errors = [f"{app}: Missing current product detail: {phrase}" for phrase in required[app] if phrase not in text]
-    errors.extend(project_screenshot_errors(doc, [app]))
+    errors.extend(project_screenshot_errors(doc, [app], PRODUCT_SCREENSHOTS))
     if any("data-development" in attrs for attrs in doc.tags["p"]):
         errors.append("Released apps must use their current release link")
     return errors
 
 
-def project_screenshot_errors(doc, apps):
+# Product pages that lead with a different picture from the homepage card.
+PRODUCT_SCREENSHOTS = {"tidings": "tidings-names.webp"}
+
+
+def project_screenshot_errors(doc, apps, own=None):
     errors = []
     filenames = {"folkweave": "folkweave-timeline.webp", "tidings": "tidings-reader.webp",
-                 "overlook": "overlook-sunday-paper.webp"}
+                 "overlook": "overlook-home.webp"} | (own or {})
     for app in apps:
         images = [attrs for attrs in doc.tags["img"] if attrs.get("data-screenshot") == app]
         if len(images) != 1:
@@ -571,8 +575,8 @@ class SiteContractTests(unittest.TestCase):
             *ROUTES.values(), "assets/site.css", "assets/theme.js", "assets/connect.js", "assets/mark.svg", "assets/comfy-robot.png",
             "assets/comfy-robot.webp", "assets/favicon-64.png", "assets/apple-touch-icon.png", "assets/imvault-gallery.webp",
             "assets/witmoot-board.webp", "assets/imvault-gallery.png", "assets/witmoot-board.png", "assets/songstead-jukebox.png", "assets/songstead-recent.webp", "robots.txt", "sitemap.xml",
-            "assets/folkweave-timeline.webp", "assets/tidings-reader.webp",
-            "assets/folkweave-loom.png", "assets/folkweave-loom.webp", "assets/tidings-town-crier.png", "assets/tidings-town-crier.webp", "assets/overlook-lookout.png", "assets/overlook-lookout.webp", "assets/overlook-sunday-paper.webp",
+            "assets/folkweave-timeline.webp", "assets/tidings-reader.webp", "assets/tidings-names.webp",
+            "assets/folkweave-loom.png", "assets/folkweave-loom.webp", "assets/tidings-town-crier.png", "assets/tidings-town-crier.webp", "assets/overlook-lookout.png", "assets/overlook-lookout.webp", "assets/overlook-home.webp",
             "assets/imvault-keeper.webp", "assets/witmoot-knight.webp", "assets/songstead-jukebox.webp",
         })
 
