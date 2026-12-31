@@ -89,8 +89,14 @@ p + p { margin-top: 1rem; }
 .project .project-tagline { color: var(--ink); font-weight: 550; margin-bottom: 9px; }
 .project-links { display: flex; flex-wrap: wrap; gap: 12px 22px; align-self: end; padding-top: 22px; font-size: .9rem; font-weight: 550; }
 .project-preview { margin: 0; padding: 12px 12px 0; background: var(--blue-wash); border-top: 1px solid var(--line); }
-.project-preview a { display: block; border: 1px solid var(--image-line); border-radius: 5px 5px 0 0; overflow: hidden; }
-.project-preview img { width: 100%; aspect-ratio: 1.2; object-fit: cover; object-position: left top; }
+/* A close-up of the part worth reading. Margins are shares of the frame's width. */
+.project-preview > a { display: block; aspect-ratio: 1.4; border: 1px solid var(--image-line); border-radius: 5px 5px 0 0; overflow: hidden; }
+.project-preview img { width: 170%; max-width: none; margin: -13% 0 0; }
+[aria-labelledby="witmoot-title"] .project-preview img { margin: -18% 0 0 -4%; }
+[aria-labelledby="songstead-title"] .project-preview img { margin: -54% 0 0 -5%; }
+[aria-labelledby="folkweave-title"] .project-preview img { margin: -13% 0 0 -33%; }
+[aria-labelledby="tidings-title"] .project-preview img { margin: -45% 0 0 -34%; }
+[aria-labelledby="overlook-title"] .project-preview img { margin: -38% 0 0 -2%; }
 .project-preview figcaption a { display: inline; border: 0; border-radius: 0; }
 .project-preview figcaption { padding: 9px 0 11px; color: var(--muted); font-size: .71rem; }
 .about-layout { display: grid; grid-template-columns: .95fr 1.2fr; gap: 85px; }
