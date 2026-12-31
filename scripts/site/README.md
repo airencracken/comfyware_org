@@ -183,8 +183,8 @@ PNG versions of Imvault and Witmoot are kept for social preview cards:
   `/tmp/songstead-recent.png` by default; `SCREENSHOT_OUTPUT` overrides that
   destination. Convert it to WebP after capturing.
 
-- `assets/tidings-names.webp` shows Who’s in the news in Tidings 0.33.0, from a
-  local demo account with invented people, sources and stories.
+- `assets/tidings-look.webp` shows Worth a look in Tidings 0.36.0, from a local
+  demo account with invented sources and stories.
 - `assets/overlook-home.webp` shows a dashboard in Overlook 0.11.0, connected to
   local demos with drawn sample pictures and invented posts and stories.
 

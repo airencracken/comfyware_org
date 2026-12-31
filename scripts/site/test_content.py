@@ -260,7 +260,7 @@ def initial_app_errors(doc, route):
             "pictures supplied by feeds", "A live indicator shows progress",
             "by topic and language", "preview recent headlines",
             "Find feeds by interest or by one of your own tags", "enable interest search",
-            "local news by country or territory", "The Interest matches shelf",
+            "local news by country or territory", "Worth a look finds stories about them",
         ),
     }
     if app not in required:
@@ -274,7 +274,7 @@ def initial_app_errors(doc, route):
 
 
 # Product pages that lead with a different picture from the homepage card.
-PRODUCT_SCREENSHOTS = {"tidings": "tidings-names.webp"}
+PRODUCT_SCREENSHOTS = {"tidings": "tidings-look.webp"}
 
 
 def project_screenshot_errors(doc, apps, own=None):
@@ -575,7 +575,7 @@ class SiteContractTests(unittest.TestCase):
             *ROUTES.values(), "assets/site.css", "assets/theme.js", "assets/connect.js", "assets/mark.svg", "assets/comfy-robot.png",
             "assets/comfy-robot.webp", "assets/favicon-64.png", "assets/apple-touch-icon.png", "assets/imvault-gallery.webp",
             "assets/witmoot-board.webp", "assets/imvault-search.png", "assets/imvault-search.webp", "assets/witmoot-board.png", "assets/songstead-jukebox.png", "assets/songstead-recent.webp", "robots.txt", "sitemap.xml",
-            "assets/folkweave-timeline.webp", "assets/tidings-reader.webp", "assets/tidings-names.webp",
+            "assets/folkweave-timeline.webp", "assets/tidings-reader.webp", "assets/tidings-look.webp",
             "assets/folkweave-loom.png", "assets/folkweave-loom.webp", "assets/tidings-town-crier.png", "assets/tidings-town-crier.webp", "assets/overlook-lookout.png", "assets/overlook-lookout.webp", "assets/overlook-home.webp",
             "assets/imvault-keeper.webp", "assets/witmoot-knight.webp", "assets/songstead-jukebox.webp",
         })

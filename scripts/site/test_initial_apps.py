@@ -14,7 +14,7 @@ class InitialAppTests(unittest.TestCase):
                 self.assertEqual(initial_app_errors(Document((SITE / relative).read_text()), route), [])
 
     def test_missing_pages_and_artwork_fail_the_deploy_gate(self):
-        for relative in ("folkweave/index.html", "tidings/index.html", "assets/folkweave-loom.webp", "assets/tidings-town-crier.png", "assets/folkweave-timeline.webp", "assets/tidings-reader.webp", "assets/tidings-names.webp", "assets/overlook-home.webp"):
+        for relative in ("folkweave/index.html", "tidings/index.html", "assets/folkweave-loom.webp", "assets/tidings-town-crier.png", "assets/folkweave-timeline.webp", "assets/tidings-reader.webp", "assets/tidings-look.webp", "assets/overlook-home.webp"):
             with self.subTest(relative=relative), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory) / "site"
                 shutil.copytree(SITE, root)
@@ -50,7 +50,7 @@ class InitialAppTests(unittest.TestCase):
                     ("Find feeds by interest or by one of your own tags", "Choose from set topics"),
                     ("local news by country or territory", "nearby news"),
                     ("preview recent headlines", "preview every full article"),
-                    ("The Interest matches shelf", "The reading list"),
+                    ("Worth a look finds stories about them", "The reading list"),
                 ))
             for before, after in mutations:
                 with self.subTest(app=app, mutation=after):
