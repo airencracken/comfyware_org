@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Imvault — Self-hosted screenshot and photo sharing</title>
-  <meta name="description" content="Self-hosted image hosting with ShareX support. Keep screenshots, photos, GIFs, and short clips in shared albums or send a link.">
+  <meta name="description" content="Self-hosted photo and screenshot sharing with ShareX support. Search photos by what they show, keep shared albums, or send a link.">
   <link rel="canonical" href="https://comfyware.org/imvault/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Imvault — Self-hosted screenshot and photo sharing">
   <meta property="og:description" content="Upload from ShareX, share screenshots by link, and keep photos, GIFs, and clips in albums you host yourself.">
   <meta property="og:url" content="https://comfyware.org/imvault/">
-  <meta property="og:image" content="https://comfyware.org/assets/imvault-gallery.png">
-  <meta property="og:image:alt" content="An Imvault demo gallery with sample images and clips">
+  <meta property="og:image" content="https://comfyware.org/assets/imvault-search.png">
+  <meta property="og:image:alt" content="Imvault finding photos for “sunset by the sea”">
   <meta name="theme-color" content="#f7f5ed" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#18221e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
@@ -29,15 +29,19 @@
       <div><p class="eyebrow">Imvault · Screenshot and photo sharing</p><h1 id="welcome">A little vault for<br>“I should save that.”</h1><p class="intro">Host your own library for screenshots, photos, GIFs, and short clips. Share a link or keep an album with your people. Upload screenshots straight from <a href="/imvault/docs/#sharex">ShareX</a>.</p><div class="hero-links"><a class="button" href="/imvault/docs/#install">Get started with Imvault <span aria-hidden="true">&nbsp;→</span></a><a class="text-link" href="https://github.com/airencracken/imvault">Explore the source</a></div><p class="release-version">Current release: <a data-release="imvault" href="https://github.com/airencracken/imvault/releases/tag/v0.38.1">Imvault 0.38.1</a></p><p class="product-note">Self-hosted · Open source · Docker images, Linux binaries, Debian packages, and a Gentoo overlay</p></div>
       <img class="product-mascot" data-mascot="imvault" src="/assets/imvault-keeper.webp" width="256" height="256" alt="Imvault’s smiling blue photo vault" decoding="async">
     </section>
-    <figure class="screenshot"><a href="/assets/imvault-gallery.webp"><img src="/assets/imvault-gallery.webp" width="1120" height="900" alt="Imvault's recent feed showing fictional garden and coastal photos and sharing labels" fetchpriority="high"></a><figcaption>The recent feed in an Imvault demo, using fictional demonstration photos. <a href="/assets/imvault-gallery.webp">View the full screenshot</a>.</figcaption></figure>
+    <figure class="screenshot"><a href="/assets/imvault-search.webp"><img src="/assets/imvault-search.webp" width="1120" height="660" alt="Imvault’s gallery after a search for “sunset by the sea”, showing two sunsets over water and a path to a beach" fetchpriority="high"></a><figcaption>A real search in an Imvault demo, with no tags or descriptions to help. <a href="/assets/imvault-search.webp">View the full screenshot</a>.</figcaption></figure>
     <section id="latest" class="section" aria-labelledby="latest-heading">
-      <h2 id="latest-heading">Photos fill the screen</h2>
-      <p>Tap a photo to see it full screen, then swipe or use the arrow keys to go through the whole album. Pinch or double-tap to zoom. Guests with an album link get the same viewer. Photos from 48 and 50 megapixel phones now upload as they are, and sending files again after a dropped connection no longer saves them twice.</p>
+      <h2 id="latest-heading">Find it by what’s in it.</h2>
+      <p>Type “dog”, “steam train” or “sunset by the sea”. Imvault looks at the pictures themselves, so you don’t have to name or tag anything first. From any photo, you can ask for more like it.</p>
+      <p>It can also show only photos with a face in them. It doesn’t work out who anybody is.</p>
+      <p>Small neural networks do this on your own server, with no graphics card, and your photos aren’t sent anywhere. They work in English and make mistakes. Admins can turn photo search off, which deletes what it learned.</p>
     </section>
     <section class="section" aria-labelledby="features-heading"><div class="section-heading"><h2 id="features-heading">Keep the good stuff close.</h2></div><div class="features">
-      <div><h3>Galleries and shared albums</h3><p>Browse by date taken, grouped by month. Search photo descriptions and organize photos in batches. Shared albums let everyone add photos, and Trash catches accidental deletions.</p></div>
+      <div><h3>Galleries and shared albums</h3><p>Browse by date taken, grouped by month, and organize photos in batches. Shared albums let everyone add photos, and Trash catches accidental deletions.</p></div>
       <div><h3>Sharing and privacy</h3><p>Copy a link right after uploading and see who can open it. Choose public, members-only, or private sharing. Set location visibility separately from other photo metadata.</p></div>
       <div><h3>Photos, GIFs, and clips</h3><p>Keep images, animated GIFs, and short video clips together. Imvault preserves uploaded originals and makes previews for browsing.</p></div>
+      <div><h3>Photos fill the screen</h3><p>Tap one, then swipe or use the arrow keys to go through the album. Pinch or double-tap to zoom. Guests with an album link get the same viewer.</p></div>
+      <div><h3>Tidying up</h3><p>Find copies, photos that look alike and blurry ones, then choose what to keep.</p></div>
       <div><h3>Storage and exports</h3><p>Use local storage or an S3-compatible bucket. Export your account, and set membership and storage limits.</p></div>
     </div></section>
     <section class="section" aria-labelledby="pace-heading"><h2 id="pace-heading">A home for your collection.</h2><p>Your photos belong in a library you can browse and leave. No ranked feed, infinite scroll, or popularity contest. Connect Witmoot when an album deserves a conversation; you choose when to start one.</p></section>

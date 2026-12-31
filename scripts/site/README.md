@@ -160,18 +160,15 @@ The footer names Marcus and links to his public GitHub profile. Do not add a
 personal address or location unless he chooses to publish it.
 
 Screenshots show isolated demo/test instances. Browser images use lossless WebP;
-PNG versions of Imvault and Witmoot remain available for social preview cards
-(the Imvault social image is scaled to 800 pixels wide):
+PNG versions of Imvault and Witmoot are kept for social preview cards:
 
-- `assets/imvault-gallery.webp`: captured from Imvault at
-  `8e695909352fbbfbd3ebcfedcd963c763a329a06`. Its disposable demo uses the
-  animation in `design/screenshots/animation.gif`, which has a visible first
-  frame. The fixture generator requires Pillow only when regenerating it.
-  Run Imvault's `make demo` in a disposable checkout, then from this repository
-  run `CHROMIUM=/usr/bin/chromium node scripts/site/capture-imvault.mjs http://127.0.0.1:8080 /tmp/imvault-gallery.png`.
-  This replaces only the demo member's sample GIF and captures the real Recent
-  page. The script refuses remote URLs and blocks external requests. Convert
-  the result using the lossless command below.
+- `assets/imvault-search.webp` and `assets/imvault-gallery.webp`: captured at 1120
+  pixels wide from a throwaway Imvault demo built at `ba6f1ea`, with photo search
+  on. The search is real and nothing in it was tagged. The photos are public
+  domain or CC0, from Wikimedia Commons, plus two of the site's own; authors and
+  sources are in `design/screenshots/imvault-credits.json`. The search picture is
+  lossless. The gallery is lossy (`-quality 88`), to stay under 200 KB.
+  `assets/imvault-search.png` is the social preview, 800 pixels wide.
 - `assets/witmoot-board.webp`: lossless WebP of the 256-color `assets/witmoot-board.png`,
   made with `magick assets/witmoot-board.png -strip -define webp:lossless=true -define webp:method=6`.
   It is smaller than the PNG; `test_demo_assets.py` checks that every WebP stays smaller than its PNG twin.

@@ -24,12 +24,22 @@ class DemoAssetTests(unittest.TestCase):
             self.assertTrue((ASSETS/entry['file']).is_file())
 
     def test_actual_screenshots_and_public_image_budgets(self):
-        for name,dimensions in [('imvault-gallery',(1120,900)),('songstead-recent',(1280,1141)),('folkweave-timeline',(1280,1000)),('tidings-reader',(1280,1000)),('tidings-names',(1280,1000)),('overlook-home',(1280,1000)),('witmoot-board',(1280,1233))]:
+        for name,dimensions in [('imvault-gallery',(1120,900)),('imvault-search',(1120,660)),('songstead-recent',(1280,1141)),('folkweave-timeline',(1280,1000)),('tidings-reader',(1280,1000)),('tidings-names',(1280,1000)),('overlook-home',(1280,1000)),('witmoot-board',(1280,1233))]:
             self.assertEqual(image_size(ROOT/'design/screenshots'/f'{name}.png'),dimensions)
             path=ROOT/'site/assets'/f'{name}.webp'
             self.assertEqual(image_size(path),dimensions)
             self.assertLess(path.stat().st_size,200000)
-        self.assertLess((ROOT/'site/assets/imvault-gallery.png').stat().st_size,200000)
+        self.assertLess((ROOT/'site/assets/imvault-search.png').stat().st_size,200000)
+
+    def test_borrowed_photos_are_free_to_publish_and_credited(self):
+        photos=json.loads((ROOT/'design/screenshots/imvault-credits.json').read_text())['photos']
+        self.assertEqual(len(photos),31)
+        self.assertEqual(len({photo['source'] for photo in photos}),len(photos))
+        for photo in photos:
+            with self.subTest(photo=photo.get('title')):
+                self.assertIn(photo['license'],('CC0','Public domain'))
+                self.assertTrue(photo['author'].strip())
+                self.assertRegex(photo['source'],r'^https://commons\.wikimedia\.org/wiki/File:')
 
     def test_webp_is_smaller_than_its_png_twin(self):
         # Pages serve the WebP; a WebP larger than its PNG fallback wastes bytes.

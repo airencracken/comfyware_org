@@ -574,7 +574,7 @@ class SiteContractTests(unittest.TestCase):
         self.assertEqual({str(p.relative_to(SITE)) for p in SITE.rglob("*") if p.is_file()}, {
             *ROUTES.values(), "assets/site.css", "assets/theme.js", "assets/connect.js", "assets/mark.svg", "assets/comfy-robot.png",
             "assets/comfy-robot.webp", "assets/favicon-64.png", "assets/apple-touch-icon.png", "assets/imvault-gallery.webp",
-            "assets/witmoot-board.webp", "assets/imvault-gallery.png", "assets/witmoot-board.png", "assets/songstead-jukebox.png", "assets/songstead-recent.webp", "robots.txt", "sitemap.xml",
+            "assets/witmoot-board.webp", "assets/imvault-search.png", "assets/imvault-search.webp", "assets/witmoot-board.png", "assets/songstead-jukebox.png", "assets/songstead-recent.webp", "robots.txt", "sitemap.xml",
             "assets/folkweave-timeline.webp", "assets/tidings-reader.webp", "assets/tidings-names.webp",
             "assets/folkweave-loom.png", "assets/folkweave-loom.webp", "assets/tidings-town-crier.png", "assets/tidings-town-crier.webp", "assets/overlook-lookout.png", "assets/overlook-lookout.webp", "assets/overlook-home.webp",
             "assets/imvault-keeper.webp", "assets/witmoot-knight.webp", "assets/songstead-jukebox.webp",
